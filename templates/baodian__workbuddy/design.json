@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "type": "template",
+  "title": {
+    "zh": "WorkBuddy · 桌面 AI 工作台",
+    "en": "WorkBuddy · Desktop AI Workspace"
+  },
+  "description": {
+    "zh": "桌面 AI 工作台三屏：左中右三栏的对话工作台（周报结构化卡片与引用角标）、文档协作（大纲树、任务勾选与真实表格）、模型与记忆设置。",
+    "en": "Three desktop screens for an AI workbench: a three-pane chat with structured report cards and citation chips, a document view with outline tree and task checkboxes, and model settings."
+  },
+  "kind": "desktop",
+  "screens": [
+    {
+      "file": "workspace.html",
+      "title": {
+        "zh": "主工作台",
+        "en": "Workspace"
+      }
+    },
+    {
+      "file": "docs.html",
+      "title": {
+        "zh": "文档协作",
+        "en": "Docs"
+      }
+    },
+    {
+      "file": "settings.html",
+      "title": {
+        "zh": "设置",
+        "en": "Settings"
+      }
+    }
+  ],
+  "style": "custom",
+  "lang": "zh",
+  "license": "CC0-1.0",
+  "author": {
+    "name": "爆点模板"
+  },
+  "ai": {
+    "generated": true,
+    "tool": "dsh-frontend-workbench@1.0.0"
+  }
+}

@@ -1,0 +1,83 @@
+/* 码道 · AI 编程助手 —— 设计变量（开发者工具 / 冷灰靛蓝） */
+:root {
+  /* 底色与面 */
+  --color-bg: #F6F8FA;
+  --color-surface: #FFFFFF;
+  --color-paper: #EEF1F6;
+  --color-paper-2: #E6EBF2;
+  --color-code: #0B1220;
+  --color-code-2: #131C2E;
+  --color-text: #0B1220;
+  --color-muted: #5B6779;
+  --color-faint: #8A94A6;
+  --color-line: #E2E7EE;
+  --color-line-soft: #EDF1F6;
+
+  /* 主色：靛蓝 */
+  --color-primary: #4F46E5;
+  --color-primary-deep: #3B32C4;
+  --color-primary-soft: #ECEBFD;
+  --color-on-primary: #FFFFFF;
+
+  /* 点缀：代码青 */
+  --color-accent: #0EA5E9;
+  --color-accent-soft: #E0F2FE;
+
+  /* 语义色 */
+  --color-ok: #12785A;
+  --color-ok-soft: #E2F5EC;
+  --color-warn: #B45309;
+  --color-warn-soft: #FDF1DF;
+  --color-danger: #BE342A;
+  --color-danger-soft: #FCEBE9;
+  --color-add: #1F7A4D;
+  --color-del: #B23A2F;
+  --color-link: #4338CA;
+
+  /* 文件类型色 */
+  --file-ts: #2F6BD8;
+  --file-js: #B8860B;
+  --file-py: #2F7A57;
+  --file-rs: #B0522B;
+  --file-md: #5B6779;
+
+  /* 字体：标题衬线，正文无衬线，代码等宽 */
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Times New Roman", serif;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* 字号：7 档 */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-body: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-hero: 34px;
+
+  /* 间距：6 档 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --gutter: 16px;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* 阴影 */
+  --shadow: 0 8px 24px rgba(11, 18, 32, .08);
+  --shadow-sm: 0 1px 3px rgba(11, 18, 32, .07);
+  --shadow-code: 0 12px 28px rgba(11, 18, 32, .20);
+
+  /* 小程序骨架 */
+  --status-h: 44px;
+  --nav-h: 44px;
+  --tab-h: 84px;
+  --home-bar: 34px;
+}

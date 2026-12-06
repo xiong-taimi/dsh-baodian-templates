@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="desktop">
+<title>设置 · WorkBuddy</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.body { grid-template-columns: 246px minmax(0, 1fr) 302px; }
+.sec-nav { padding: var(--space-3) 8px; }
+.snav { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: var(--radius-sm); font-size: var(--text-xs); color: var(--color-text-2); }
+.snav:hover { background: rgba(23, 26, 33, .05); }
+.snav.on { background: var(--color-primary-soft); color: var(--color-primary-deep); font-weight: 600; }
+.snav .ic { color: var(--color-faint); }
+.snav.on .ic { color: var(--color-primary); }
+.pane { flex: 1; min-height: 0; overflow: auto; padding: var(--space-5) var(--space-7) var(--space-7); }
+.pane-in { max-width: 660px; margin: 0 auto; }
+.pane-h { margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-line); }
+.pane-h h2 { margin: 0 0 6px; font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 700; }
+.pane-h p { margin: 0; font-size: var(--text-xs); color: var(--color-muted); line-height: 1.7; }
+.grp-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: var(--space-3); overflow: hidden; }
+.grp-h { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-bottom: 1px solid var(--color-line-soft); background: linear-gradient(180deg, #FCFDFF, #F7F9FD); }
+.grp-h h3 { margin: 0; font-family: var(--font-serif); font-size: var(--text-md); font-weight: 600; }
+.grp-h .ic { color: var(--color-primary); }
+.grp-h .r { margin-left: auto; }
+.grp-b { padding: 2px 16px 11px; }
+.rowf { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--color-line-soft); }
+.rowf:last-child { border-bottom: 0; }
+.rowf .tx { flex: 1; min-width: 0; }
+.rowf .tx b { display: block; font-size: var(--text-sm); font-weight: 600; }
+.rowf .tx small { display: block; font-size: var(--text-2xs); color: var(--color-faint); line-height: 1.6; margin-top: 2px; }
+.rowf .ctl { flex: none; display: flex; align-items: center; gap: 8px; }
+.kb-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--color-line-soft); }
+.kb-row:last-child { border-bottom: 0; }
+.kb-row .tx b { display: block; font-size: var(--text-sm); font-weight: 500; }
+.kb-row .tx small { display: block; font-size: var(--text-2xs); color: var(--color-faint); }
+.keys { display: flex; gap: 4px; }
+.keys kbd { font: 500 11px/1 var(--font-sans); color: var(--color-text-2); padding: 4px 7px; border-radius: var(--radius-xs); background: var(--color-bg); border: 1px solid var(--color-line); box-shadow: 0 1px 0 var(--color-track); white-space: nowrap; }
+.modelcard { display: flex; align-items: center; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--color-line-soft); }
+.modelcard:last-child { border-bottom: 0; }
+.modelcard .mi { width: 34px; height: 34px; border-radius: var(--radius-md); display: grid; place-items: center; flex: none; }
+.modelcard .mi.star { background: var(--color-primary-soft); color: var(--color-primary); }
+.modelcard .mi.cube { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.modelcard .mi.wave { background: var(--color-warn-soft); color: var(--color-warn); }
+.modelcard b { display: block; font-size: var(--text-sm); font-weight: 600; }
+.modelcard small { display: block; font-size: var(--text-2xs); color: var(--color-faint); margin-top: 2px; }
+.modelcard .stat { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: var(--text-2xs); color: var(--color-muted); }
+.picker { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); font-size: var(--text-xs); }
+.picker:hover { border-color: var(--color-track); background: var(--color-bg); }
+.picker .ic { color: var(--color-faint); }
+.about-hero { display: flex; align-items: center; gap: 14px; padding: var(--space-4) 0 var(--space-3); }
+.about-hero .lg { width: 56px; height: 56px; border-radius: var(--radius-lg); background: var(--color-primary); color: #fff; display: grid; place-items: center; flex: none; box-shadow: var(--shadow); }
+.about-hero h3 { margin: 0; font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 700; }
+.about-hero p { margin: 3px 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+.kvlist { display: grid; grid-template-columns: 92px 1fr; gap: 6px 14px; font-size: var(--text-xs); }
+.kvlist dt { color: var(--color-faint); }
+.kvlist dd { margin: 0; color: var(--color-text-2); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="titlebar">
+    <div class="lights" aria-hidden="true">
+      <svg viewBox="0 0 54 12" width="54" height="12"><circle cx="6" cy="6" r="5.2" fill="#FF5F57"/><circle cx="27" cy="6" r="5.2" fill="#FEBC2E"/><circle cx="48" cy="6" r="5.2" fill="#28C840"/></svg>
+    </div>
+    <div class="brand">
+      <span class="mark"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 7.8v8.4L12 20.5 4 16.2V7.8Z"/><path d="M4 7.8 12 12l8-4.2M12 12v8.5"/></svg></span>
+      <b>WorkBuddy</b><span class="ver">1.4.2</span>
+    </div>
+    <nav class="tabs" aria-label="主标签">
+      <a class="tab" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/><path d="M8 10.5h8"/></svg>AI 对话</a>
+      <a class="tab" href="docs.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4"/><path d="M9 12.5h6M9 16h4"/></svg>文档</a>
+      <a class="tab on" href="settings.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.4M12 18.1v2.4M20.5 12h-2.4M5.9 12H3.5M18 6l-1.7 1.7M7.7 16.3 6 18M18 18l-1.7-1.7M7.7 7.7 6 6"/></svg>设置</a>
+    </nav>
+    <div class="spacer"></div>
+    <label class="search"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>搜索设置项</span><span class="kbd">⌘,</span></label>
+    <button class="ib" type="button" aria-label="帮助"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3"/><path d="M12 16.8v.1"/></svg></button>
+    <button class="ib" type="button" aria-label="更多操作"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+
+  <div class="body">
+
+    <aside class="rail" aria-label="设置导航">
+      <div class="rail-top">
+        <button class="ws" type="button">
+          <span class="mark"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.4M12 18.1v2.4M20.5 12h-2.4M5.9 12H3.5M18 6l-1.7 1.7M7.7 16.3 6 18M18 18l-1.7-1.7M7.7 7.7 6 6"/></svg></span>
+          <span class="grow"><b>偏好设置</b><small>团队版 · 研发中心</small></span>
+          <svg class="ic-12 chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="sec-nav">
+        <a class="snav on" href="settings.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h7M15 6.5h5M4 12h3M11 12h9M4 17.5h9M17 17.5h3"/><circle cx="13" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17.5" r="2"/></svg>通用</a>
+        <a class="snav" href="settings.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5A3 3 0 0 0 6 7.5v.3A2.8 2.8 0 0 0 4.5 13v.8A2.7 2.7 0 0 0 9 19.5c.8 0 1.6-.3 2.1-.9V5.4A2.5 2.5 0 0 0 8.6 4.5Z"/><path d="M15 4.5a3 3 0 0 1 3 3v.3a2.8 2.8 0 0 1 1.5 5.2v.8a2.7 2.7 0 0 1-4.5 2.7c-.8 0-1.6-.3-2.1-.9V5.4A2.5 2.5 0 0 1 15 4.5Z"/></svg>记忆</a>
+        <a class="snav" href="settings.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 9.5h.1M10 9.5h.1M13.5 9.5h.1M17 9.5h.1M6.5 12.8h.1M10 12.8h.1M13.5 12.8h.1M17 12.8h.1M8 15.8h8"/></svg>快捷键</a>
+        <a class="snav" href="settings.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>关于</a>
+      </div>
+
+      <div class="grp" style="padding-left:18px"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4.5 12.2 12 16l7.5-3.8"/></svg>账号<span class="cnt">团队版</span></div>
+      <a class="item" href="settings.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 19.5c.7-3.6 3.4-5.6 7-5.6s6.3 2 7 5.6"/></svg><span class="t">陈叙 · 研发中心</span></a>
+      <a class="item" href="settings.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M15.5 14.6c2.6-.3 4.5 1.4 5 4.4"/></svg><span class="t">成员与权限</span><span class="time">8</span></a>
+      <a class="item" href="settings.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14.5" rx="2"/><path d="M3.5 9.5h17M7.5 13h5"/></svg><span class="t">订阅与用量</span></a>
+
+      <div class="rail-foot">
+        <span class="avatar"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".22"/><circle cx="8.9" cy="10.2" r="1.4" fill="currentColor"/><circle cx="15.1" cy="10.2" r="1.4" fill="currentColor"/><path d="M8.6 15.6h6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></span>
+        <span class="grow"><b>陈叙</b><small>设置改动会自动保存</small></span>
+        <button class="ib" type="button" aria-label="重置"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.3 6.3L4 8.5"/><path d="M4 4.5v4h4"/><path d="M4 12.5a8 8 0 0 0 13.7 5.2L20 15.5"/><path d="M20 19.5v-4h-4"/></svg></button>
+      </div>
+    </aside>
+
+    <main class="stage" aria-label="设置面板">
+      <header class="stage-head">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--color-primary)"><path d="M4 6.5h7M15 6.5h5M4 12h3M11 12h9M4 17.5h9M17 17.5h3"/><circle cx="13" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17.5" r="2"/></svg>
+        <h1>通用</h1>
+        <span class="sub">界面、外观与基础行为</span>
+        <div class="spacer"></div>
+        <span class="tag ok"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已保存</span>
+        <button class="btn" type="button">恢复默认</button>
+      </header>
+
+      <div class="pane">
+        <div class="pane-in">
+
+          <div class="pane-h">
+            <h2>通用设置</h2>
+            <p>这些设置保存在本机（<span class="mono">~/Library/Application Support/WorkBuddy</span>），只影响这台设备上的 WorkBuddy。</p>
+          </div>
+
+          <section class="grp-card">
+            <div class="grp-h">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4.5 12.2 12 16l7.5-3.8"/></svg>
+              <h3>外观</h3>
+              <span class="tag r">深浅跟随系统</span>
+            </div>
+            <div class="grp-b">
+              <div class="rowf">
+                <div class="tx"><b>界面主题</b><small>深色模式会让网格底纹加深一档，长时间阅读更省眼</small></div>
+                <div class="ctl">
+                  <span class="picker">跟随系统<svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+                </div>
+              </div>
+              <div class="rowf">
+                <div class="tx"><b>界面密度</b><small>紧凑模式会把列表行高从 30px 收到 24px</small></div>
+                <div class="ctl">
+                  <span class="picker">宽松<svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+                </div>
+              </div>
+              <div class="rowf">
+                <div class="tx"><b>正文放大</b><small>调整正文与表格的字号，不影响侧栏与工具栏</small></div>
+                <div class="ctl" style="width:190px">
+                  <div class="slider grow">
+                    <span class="track"></span><span class="fill" style="width:44%"></span><span class="knob" style="left:calc(44% - 7px)"></span>
+                  </div>
+                  <span class="num t3 mut">100%</span>
+                </div>
+              </div>
+              <div class="rowf">
+                <div class="tx"><b>显示网格底纹</b><small>关闭后工作区会变成纯色背景</small></div>
+                <div class="ctl"><span class="switch on"><i></i></span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grp-card">
+            <div class="grp-h">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4.5 12.2 12 16l7.5-3.8"/><path d="M4.5 16.4 12 20.2l7.5-3.8"/></svg>
+              <h3>模型服务</h3>
+              <span class="tag ok r"><span class="dot ok"></span>连接正常</span>
+            </div>
+            <div class="modelcard">
+              <span class="mi star"><svg class="ic-18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.6l5.1-1.9Z"/><path d="m18.4 15.8.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9Z"/></svg></span>
+              <span class="grow"><b>GPT-5 · 高</b><small>推理档位：高 · 上下文 128k · 平均首字 1.8s</small></span>
+              <span class="stat"><span class="dot ok"></span>在线</span>
+              <span class="picker">默认<svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+            </div>
+            <div class="modelcard">
+              <span class="mi cube"><svg class="ic-18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z"/><path d="M4 8l8 4.5L20 8"/><path d="M12 12.5v8"/></svg></span>
+              <span class="grow"><b>内部推理模型</b><small>离线可用 · 上下文 64k · 适合本地文档摘要</small></span>
+              <span class="stat"><span class="dot ok"></span>在线</span>
+              <span class="picker">备用<svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+            </div>
+            <div class="modelcard">
+              <span class="mi wave"><svg class="ic-18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h3M9.5 6.5v11M15.5 8.5v7M20.5 10.5v3"/><path d="M6.5 9v6M12.5 4.5v15M18.5 6.5v11"/></svg></span>
+              <span class="grow"><b>语音转写模型</b><small>会议录音转写 · 支持中英混说</small></span>
+              <span class="stat"><span class="dot warn"></span>需重新授权</span>
+              <span class="picker">未启用<svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+            </div>
+            <div class="grp-b">
+              <div class="field">
+                <span class="lb">Base URL</span>
+                <span class="input"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5h6v3H9zM7 7.5h10v12.5H7z"/><path d="M10 11h4M10 14h4"/></svg><span class="mono grow">https://api.example.com/v1</span></span>
+              </div>
+              <div class="field">
+                <span class="lb">API Key</span>
+                <span class="input"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="12" r="3.2"/><path d="M11.7 12H20M17 12v3"/></svg><span class="mono grow">sk-local-••••••••••••4f2a</span></span>
+                <span class="hint">上次校验 12-04 09:12</span>
+              </div>
+              <div class="field">
+                <span class="lb">超时</span>
+                <span class="picker">60 秒<svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+                <span class="hint">长文合并建议调到 120 秒</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="grp-card">
+            <div class="grp-h">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5A3 3 0 0 0 6 7.5v.3A2.8 2.8 0 0 0 4.5 13v.8A2.7 2.7 0 0 0 9 19.5c.8 0 1.6-.3 2.1-.9V5.4A2.5 2.5 0 0 0 8.6 4.5Z"/><path d="M15 4.5a3 3 0 0 1 3 3v.3a2.8 2.8 0 0 1 1.5 5.2v.8a2.7 2.7 0 0 1-4.5 2.7c-.8 0-1.6-.3-2.1-.9V5.4A2.5 2.5 0 0 1 15 4.5Z"/></svg>
+              <h3>记忆与隐私</h3>
+              <span class="tag r">6 条记忆</span>
+            </div>
+            <div class="grp-b">
+              <div class="rowf">
+                <div class="tx"><b>自动记住偏好</b><small>把「结论先行、每条给出处」这样的习惯存进长期记忆</small></div>
+                <div class="ctl"><span class="switch on"><i></i></span></div>
+              </div>
+              <div class="rowf">
+                <div class="tx"><b>引用本地文档时自动脱敏</b><small>手机号、证件号与邮箱在送入模型前会被替换成占位符</small></div>
+                <div class="ctl"><span class="switch on"><i></i></span></div>
+              </div>
+              <div class="rowf">
+                <div class="tx"><b>保留聊天历史</b><small>关闭后新会话不留存，本地索引会被清空</small></div>
+                <div class="ctl"><span class="switch"><i></i></span></div>
+              </div>
+              <div class="rowf">
+                <div class="tx"><b>会话上下文上限</b><small>超过这个比例时 WorkBuddy 会先压缩最早的对话</small></div>
+                <div class="ctl" style="width:190px">
+                  <div class="slider grow">
+                    <span class="track"></span><span class="fill" style="width:70%"></span><span class="knob" style="left:calc(70% - 7px)"></span>
+                  </div>
+                  <span class="num t3 mut">70%</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grp-card">
+            <div class="grp-h">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 9.5h.1M10 9.5h.1M13.5 9.5h.1M17 9.5h.1M6.5 12.8h.1M10 12.8h.1M13.5 12.8h.1M17 12.8h.1M8 15.8h8"/></svg>
+              <h3>快捷键</h3>
+              <span class="tag r">自定义</span>
+            </div>
+            <div class="grp-b">
+              <div class="kb-row"><div class="tx"><b>新建会话</b><small>在当前工作区开一个新对话</small></div><div class="keys"><kbd>⌘</kbd><kbd>N</kbd></div></div>
+              <div class="kb-row"><div class="tx"><b>全局搜索</b><small>搜索会话、文档与记忆</small></div><div class="keys"><kbd>⌘</kbd><kbd>K</kbd></div></div>
+              <div class="kb-row"><div class="tx"><b>插入引用</b><small>把当前文档标为引用来源</small></div><div class="keys"><kbd>⌘</kbd><kbd>R</kbd></div></div>
+              <div class="kb-row"><div class="tx"><b>打开设置</b><small>回到这一页</small></div><div class="keys"><kbd>⌘</kbd><kbd>,</kbd></div></div>
+              <div class="kb-row"><div class="tx"><b>切换右栏</b><small>收起或展开上下文面板</small></div><div class="keys"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>B</kbd></div></div>
+            </div>
+          </section>
+
+          <section class="grp-card">
+            <div class="grp-h">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              <h3>关于</h3>
+              <span class="tag r r2">已是最新</span>
+            </div>
+            <div class="grp-b">
+              <div class="about-hero">
+                <span class="lg"><svg class="ic-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 7.8v8.4L12 20.5 4 16.2V7.8Z"/><path d="M4 7.8 12 12l8-4.2M12 12v8.5"/></svg></span>
+                <div class="grow">
+                  <h3>WorkBuddy</h3>
+                  <p>桌面 AI 工作台 · 版本 1.4.2（构建 20261204）</p>
+                </div>
+                <span class="btn">检查更新</span>
+              </div>
+              <dl class="kvlist">
+                <dt>许可证</dt><dd>团队版 · 8 席位</dd>
+                <dt>本地数据</dt><dd class="mono">~/Library/Application Support/WorkBuddy</dd>
+                <dt>索引文档</dt><dd>38 份 · 最后同步 12-04 14:19</dd>
+                <dt>构建通道</dt><dd>stable</dd>
+              </dl>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <aside class="ctx" aria-label="服务状态">
+      <div class="ctx-h">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+        <h2>服务状态</h2>
+        <div class="spacer"></div>
+        <button class="ib" type="button" aria-label="刷新"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.3 6.3L4 8.5"/><path d="M4 4.5v4h4"/><path d="M4 12.5a8 8 0 0 0 13.7 5.2L20 15.5"/><path d="M20 19.5v-4h-4"/></svg></button>
+      </div>
+      <div class="ctx-b">
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4.5 12.2 12 16l7.5-3.8"/></svg>模型服务</div>
+          <div class="fitem"><span class="ft" style="background:var(--color-accent-soft);color:var(--color-accent-ink)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><span class="grow"><b>GPT-5 · 高</b><small>延迟 1.8s · 可用</small></span><span class="dot ok"></span></div>
+          <div class="fitem"><span class="ft" style="background:var(--color-accent-soft);color:var(--color-accent-ink)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z"/></svg></span><span class="grow"><b>内部推理模型</b><small>延迟 0.6s · 可用</small></span><span class="dot ok"></span></div>
+          <div class="fitem"><span class="ft" style="background:var(--color-warn-soft);color:var(--color-warn)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h3M9.5 6.5v11M15.5 8.5v7"/></svg></span><span class="grow"><b>语音转写模型</b><small>授权已过期</small></span><span class="dot warn"></span></div>
+          <div class="fitem"><span class="ft" style="background:var(--color-line-soft);color:var(--color-faint)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M6 10v8a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 18v-8M4 6l2-2h12l2 2"/></svg></span><span class="grow"><b>本地向量索引</b><small>38 份文档 · 本地运行</small></span><span class="dot off"></span></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/><path d="M3.5 9h17"/></svg>数据与同步</div>
+          <div class="fitem"><span class="ft" style="background:var(--color-primary-soft);color:var(--color-primary)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.3 6.3L4 8.5"/><path d="M4 4.5v4h4"/></svg></span><span class="grow"><b>本地源</b><small>已挂载 · 0.4 GB</small></span><span class="dot ok"></span></div>
+          <div class="fitem"><span class="ft" style="background:var(--color-primary-soft);color:var(--color-primary)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/></svg></span><span class="grow"><b>模板市场</b><small>12 分钟前同步</small></span><span class="dot ok"></span></div>
+          <div class="fitem"><span class="ft" style="background:var(--color-primary-soft);color:var(--color-primary)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5A3 3 0 0 0 6 7.5v.3A2.8 2.8 0 0 0 4.5 13v.8A2.7 2.7 0 0 0 9 19.5c.8 0 1.6-.3 2.1-.9"/></svg></span><span class="grow"><b>团队记忆库</b><small>6 条 · 已同步</small></span><span class="dot prim"></span></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>本月用量</div>
+          <div class="usage">
+            <div class="row"><span class="mut t3">模型调用</span><b class="num">1,284</b><span class="spacer"></span><span class="mut t2">/ 2,000</span></div>
+            <div class="bar"><i style="width:64%"></i></div>
+            <div class="row" style="margin-top:10px"><span class="mut t3">Tokens</span><b class="num">186k</b><span class="spacer"></span><span class="mut t2">/ 300k</span></div>
+            <div class="bar ok"><i style="width:62%"></i></div>
+            <div class="row" style="margin-top:10px"><span class="mut t3">本地存储</span><b class="num">412 MB</b><span class="spacer"></span><span class="mut t2">/ 2 GB</span></div>
+            <div class="bar warn"><i style="width:21%"></i></div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4.5 12.2 12 16l7.5-3.8"/></svg>实验功能</div>
+          <div class="rowf" style="padding:8px 0">
+            <div class="tx"><b>多会话并行</b><small>同时跑 4 个会话，用同一个上下文</small></div>
+            <div class="ctl"><span class="switch"><i></i></span></div>
+          </div>
+          <div class="rowf" style="padding:8px 0">
+            <div class="tx"><b>本地语音转写</b><small>不上传音频，设备内完成</small></div>
+            <div class="ctl"><span class="switch on"><i></i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ctx-foot"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>诊断信息 · 12-04 14:38</div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

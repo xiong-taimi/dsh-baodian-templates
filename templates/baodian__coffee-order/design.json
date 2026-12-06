@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "type": "template",
+  "title": {
+    "zh": "小蓝咖啡 · 扫码点单",
+    "en": "Blue Coffee · QR Order"
+  },
+  "description": {
+    "zh": "连锁咖啡品牌的小程序点单三屏：点单（门店距离、分类、商品卡）、确认订单（规格、优惠券、结算）、取餐（取餐号、制作进度、门店指引），深蓝配品牌红与暖金，冷调网点纹理。",
+    "en": "A three-screen QR ordering mini program for a coffee chain: menu, checkout with specs and coupons, and pickup with queue number and store guide."
+  },
+  "kind": "miniprogram",
+  "screens": [
+    {
+      "file": "menu.html",
+      "title": {
+        "zh": "点单",
+        "en": "Menu"
+      }
+    },
+    {
+      "file": "cart.html",
+      "title": {
+        "zh": "确认订单",
+        "en": "Checkout"
+      }
+    },
+    {
+      "file": "pickup.html",
+      "title": {
+        "zh": "取餐",
+        "en": "Pickup"
+      }
+    }
+  ],
+  "style": "custom",
+  "lang": "zh",
+  "license": "CC0-1.0",
+  "author": {
+    "name": "爆点模板"
+  },
+  "ai": {
+    "generated": true,
+    "tool": "dsh-frontend-workbench@1.0.0"
+  }
+}

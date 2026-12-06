@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "type": "template",
+  "title": {
+    "zh": "小元 · AI 助手",
+    "en": "Xiaoyuan · AI Assistant"
+  },
+  "description": {
+    "zh": "极简风格的对话式 AI 助手 App：能力入口首页、带测算表与追问建议的深度回答、历史记录分组与长按操作。",
+    "en": "A minimal AI assistant app: capability home, a deep answer with a cost table and follow-up chips, and grouped history with long-press actions."
+  },
+  "kind": "app",
+  "size": "390x844",
+  "screens": [
+    {
+      "file": "home.html",
+      "title": {
+        "zh": "对话首页",
+        "en": "Home"
+      }
+    },
+    {
+      "file": "chat.html",
+      "title": {
+        "zh": "AI 回答",
+        "en": "Answer"
+      }
+    },
+    {
+      "file": "history.html",
+      "title": {
+        "zh": "历史记录",
+        "en": "History"
+      }
+    }
+  ],
+  "style": "custom",
+  "lang": "zh",
+  "license": "CC0-1.0",
+  "author": {
+    "name": "爆点模板"
+  },
+  "ai": {
+    "generated": true,
+    "tool": "dsh-frontend-workbench@1.0.0"
+  }
+}

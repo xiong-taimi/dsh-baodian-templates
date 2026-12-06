@@ -1,0 +1,63 @@
+/* 小蓝咖啡 · 扫码点单 · 设计变量 */
+:root {
+  /* 颜色：冷调深蓝主色 + 品牌红 + 暖金 */
+  --color-bg: #EDF1F8;
+  --color-surface: #FFFFFF;
+  --color-paper: #F4F7FC;
+  --color-text: #111C36;
+  --color-muted: #5C6A8A;
+  --color-line: #DCE4F1;
+  --color-line-soft: #EAF0F9;
+  --color-primary: #002FA7;
+  --color-primary-deep: #001C6B;
+  --color-primary-soft: #E6EBF9;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E60012;
+  --color-accent-soft: #FDE8E9;
+  --color-link: #002FA7;
+  --color-gold: #F7B500;
+  --color-gold-soft: #FDF2D8;
+  --color-gold-ink: #8A5F00;
+  --color-ink: #16233F;
+  --color-bean: #6E462C;
+  --color-success: #1B9E63;
+  --color-success-soft: #DCF1E6;
+
+  /* 字体：标题衬线（宋体栈），正文无衬线（系统中文黑体栈） */
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-num: -apple-system, "SF Pro Text", "Helvetica Neue", var(--font-sans);
+
+  /* 字号 7 档 */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-body: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-hero: 58px;
+
+  /* 间距 6 档 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  /* 阴影：冷蓝调两层 */
+  --shadow: 0 10px 28px rgba(0, 47, 167, .12);
+  --shadow-sm: 0 2px 10px rgba(16, 35, 63, .08);
+  --shadow-lg: 0 18px 48px rgba(16, 35, 63, .22);
+
+  /* 动效三档 */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}

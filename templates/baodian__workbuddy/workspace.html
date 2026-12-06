@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="desktop">
+<title>主工作台 · WorkBuddy</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.msg.me { margin-bottom: var(--space-4); }
+.msg.me .msg-body { display: flex; flex-direction: column; align-items: flex-start; }
+.msg.me .msg-meta { order: 2; margin: 5px 0 0; }
+.lead { max-width: 720px; font-size: var(--text-sm); line-height: 1.75; color: var(--color-text-2); margin: 0 0 var(--space-3); }
+.lead b { color: var(--color-text); font-weight: 600; }
+.card-h { padding: 8px 12px; }
+.card-h h2 { font-size: var(--text-sm); }
+.sec { padding: 8px 12px; }
+.sec-t { margin-bottom: 4px; }
+.sec-t h3 { font-size: var(--text-sm); }
+.li { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+.li + .li { border-top: 1px dashed var(--color-line-soft); }
+.li .idx { width: 17px; height: 17px; border-radius: 5px; font-size: 10px; font-weight: 700; display: grid; place-items: center; flex: none; background: var(--color-primary-soft); color: var(--color-primary-deep); }
+.sec.risk .li .idx { background: var(--color-warn-soft); color: var(--color-warn); }
+.sec.plan .li .idx { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.li p { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--color-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li .st { flex: none; font-size: var(--text-2xs); font-weight: 600; }
+.li .st.ok { color: var(--color-accent-ink); }
+.li .st.warn { color: var(--color-warn); }
+.li .src { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--radius-xs); background: var(--color-bg); border: 1px solid var(--color-line); color: var(--color-muted); font-size: var(--text-2xs); }
+.li .src .ic { color: var(--color-primary); }
+.li .by { flex: none; font-size: var(--text-2xs); color: var(--color-faint); }
+.foot-note { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-top: 1px solid var(--color-line-soft); font-size: var(--text-2xs); color: var(--color-faint); }
+.tools { margin-top: var(--space-3); }
+.sugg { margin-top: var(--space-3); }
+.stream { padding: var(--space-4) var(--space-6) var(--space-3); }
+.composer { padding: 0 var(--space-6) var(--space-4); }
+.composer .box { padding: 8px 10px 7px; }
+.composer .ph { padding: 2px 2px 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="titlebar">
+    <div class="lights" aria-hidden="true">
+      <svg viewBox="0 0 54 12" width="54" height="12"><circle cx="6" cy="6" r="5.2" fill="#FF5F57"/><circle cx="6" cy="6" r="5.2" fill="none" stroke="#D8453C" stroke-width=".9"/><circle cx="27" cy="6" r="5.2" fill="#FEBC2E"/><circle cx="27" cy="6" r="5.2" fill="none" stroke="#D79B1B" stroke-width=".9"/><circle cx="48" cy="6" r="5.2" fill="#28C840"/><circle cx="48" cy="6" r="5.2" fill="none" stroke="#1EA234" stroke-width=".9"/></svg>
+    </div>
+    <div class="brand">
+      <span class="mark"><svg class="ic ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 7.8v8.4L12 20.5 4 16.2V7.8Z"/><path d="M4 7.8 12 12l8-4.2M12 12v8.5"/></svg></span>
+      <b>WorkBuddy</b><span class="ver">1.4.2</span>
+    </div>
+    <nav class="tabs" aria-label="主标签">
+      <a class="tab on" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/><path d="M8 10.5h8"/></svg>AI 对话</a>
+      <a class="tab" href="docs.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4"/><path d="M9 12.5h6M9 16h4"/></svg>文档</a>
+      <a class="tab" href="settings.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.4M12 18.1v2.4M20.5 12h-2.4M5.9 12H3.5M18 6l-1.7 1.7M7.7 16.3 6 18M18 18l-1.7-1.7M7.7 7.7 6 6"/></svg>设置</a>
+    </nav>
+    <div class="spacer"></div>
+    <label class="search"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>搜索会话、文档与记忆</span><span class="kbd">⌘K</span></label>
+    <button class="ib" type="button" aria-label="新建会话"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ib" type="button" aria-label="通知"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5s1.5-1.5 1.5-5.5Z"/><path d="M10 18.5a2.2 2.2 0 0 0 4 0"/></svg></button>
+  </div>
+
+  <div class="body">
+
+    <aside class="rail" aria-label="工作区侧栏">
+      <div class="rail-top">
+        <button class="ws" type="button">
+          <span class="mark"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h7v7h-7z"/></svg></span>
+          <span class="grow"><b>研发中心 · 工作区</b><small>12 会话 · 38 文档 · 6 记忆</small></span>
+          <svg class="ic-12 chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+        </button>
+        <div class="rail-actions">
+          <button class="btn primary" type="button"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建会话</button>
+          <button class="btn" type="button" aria-label="筛选会话"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+        </div>
+      </div>
+
+      <div class="rail-scroll">
+        <div class="grp"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>今天<span class="cnt">2</span></div>
+        <a class="item on" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/></svg><span class="t">三次周会合并成周报</span><span class="time">14:20</span></a>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/></svg><span class="t">Q4 规划稿风险点梳理</span><span class="time">11:05</span></a>
+
+        <div class="grp"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>本周<span class="cnt">3</span></div>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/></svg><span class="t">11 月迭代复盘要点</span><span class="time">周二</span></a>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/></svg><span class="t">插件埋点字段命名</span><span class="time">周一</span></a>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/></svg><span class="t">中台灰度名单确认</span><span class="time">周一</span></a>
+
+        <div class="grp"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>置顶<span class="cnt">2</span></div>
+        <a class="item" href="workspace.html"><svg class="ic-14 pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/></svg><span class="t">设计系统 tokens 收敛</span></a>
+        <a class="item" href="workspace.html"><svg class="ic-14 pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/></svg><span class="t">客户回访纪要归档</span></a>
+
+        <div class="grp"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/><path d="M3.5 9h17"/></svg>文件夹<span class="cnt">3</span></div>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/></svg><span class="t">2026-Q4 规划</span><span class="time">14</span></a>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/></svg><span class="t">周会纪要</span><span class="time">6</span></a>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/></svg><span class="t">客户回访</span><span class="time">5</span></a>
+
+        <div class="grp"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1.2"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10"/><path d="M10 12.5h4"/></svg>更早<span class="cnt">2</span></div>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/></svg><span class="t">招聘 JD 改写（后端）</span><span class="time">11-24</span></a>
+        <a class="item" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/></svg><span class="t">差旅报销规则问答</span><span class="time">11-21</span></a>
+      </div>
+
+      <div class="rail-foot">
+        <span class="avatar"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".22"/><circle cx="8.9" cy="10.2" r="1.4" fill="currentColor"/><circle cx="15.1" cy="10.2" r="1.4" fill="currentColor"/><path d="M8.6 15.6h6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></span>
+        <span class="grow"><b>陈叙</b><small>团队版 · 剩 42.6k tokens</small></span>
+        <button class="ib" type="button" aria-label="偏好设置"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></button>
+      </div>
+    </aside>
+
+    <main class="stage" aria-label="对话工作台">
+      <header class="stage-head">
+        <h1>三次周会纪要合并成周报</h1>
+        <span class="tag pri"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.3 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg>GPT-5 · 高</span>
+        <span class="sub">研发中心 · 会话 #2481</span>
+        <div class="spacer"></div>
+        <span class="tag"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4.5 12.2 12 16l7.5-3.8"/></svg>上下文 4 份</span>
+        <button class="ib" type="button" aria-label="分享会话"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.7 10.8 6.6-3.5M8.7 13.2l6.6 3.5"/></svg></button>
+        <button class="ib" type="button" aria-label="更多操作"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+      </header>
+
+      <div class="stream">
+        <div class="msg me">
+          <span class="who"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 19.5c.7-3.6 3.4-5.6 7-5.6s6.3 2 7 5.6"/></svg></span>
+          <div class="msg-body">
+            <div class="msg-meta"><b>陈叙</b><span>12-04 14:20</span><span>研发中心</span></div>
+            <div class="bubble"><p class="qs">把这周三次周会纪要合并成一份周报，按「进展 / 风险 / 下周计划」三段，每条后面标出处。</p></div>
+          </div>
+        </div>
+
+        <div class="msg ai">
+          <span class="who"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.6l5.1-1.9Z"/><path d="m18.4 15.8.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9Z"/></svg></span>
+          <div class="msg-body">
+            <div class="msg-meta"><b>WorkBuddy</b><span>GPT-5 · 高</span><span>12-04 14:20</span><span class="mut">用时 18.4s</span></div>
+            <p class="lead">已读取 <b>11-25、11-27、12-02</b> 三次会议纪要，去重后按你要求的三段整理。同一事项多次提到时，取<b>最新一次</b>的状态与数字，出处挂在每条后面。</p>
+
+            <div class="card">
+              <div class="card-h">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4"/><path d="M9 12.5h6M9 16h4"/></svg>
+                <h2>研发中心周报（11-25 至 12-02）</h2>
+                <span class="tag r">3 段 · 8 条</span>
+              </div>
+
+              <div class="sec">
+                <div class="sec-t"><i class="bar"></i><h3>本周进展</h3><span class="n">3 条</span></div>
+                <div class="li">
+                  <span class="idx num">1</span>
+                  <p>登录中间件接入完成，单点登录覆盖 12 个业务系统</p>
+                  <span class="st ok">已完成</span>
+                  <span class="src"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>纪要-1204.md</span>
+                  <span class="by">林越</span>
+                </div>
+                <div class="li">
+                  <span class="idx num">2</span>
+                  <p>设计台模板库支持本地源，安装不再依赖远端仓库</p>
+                  <span class="st ok">已完成</span>
+                  <span class="src"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>2026-Q4 规划.md</span>
+                  <span class="by">周未</span>
+                </div>
+                <div class="li">
+                  <span class="idx num">3</span>
+                  <p>爆点设计台首页精修，首屏加载 2.4s 降到 1.1s</p>
+                  <span class="st ok">已完成</span>
+                  <span class="src"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>纪要-1127.md</span>
+                  <span class="by">沈栖</span>
+                </div>
+              </div>
+
+              <div class="sec risk">
+                <div class="sec-t"><i class="bar"></i><h3>风险</h3><span class="n">2 条</span></div>
+                <div class="li">
+                  <span class="idx num">1</span>
+                  <p>CI 缓存偶发失败，流水线平均重跑 1.8 次</p>
+                  <span class="st warn">阻塞发版</span>
+                  <span class="src"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>纪要-1204.md</span>
+                  <span class="by">高</span>
+                </div>
+                <div class="li">
+                  <span class="idx num">2</span>
+                  <p>上游目录签名轮换，旧签名 12-15 后失效</p>
+                  <span class="st warn">需排期</span>
+                  <span class="src"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>纪要-1125.md</span>
+                  <span class="by">中</span>
+                </div>
+              </div>
+
+              <div class="sec plan">
+                <div class="sec-t"><i class="bar"></i><h3>下周计划</h3><span class="n">3 条</span></div>
+                <div class="li">
+                  <span class="idx num">1</span>
+                  <p>登录中间件灰度到 30% 流量，观察一周后全量</p>
+                  <span class="by">12-09</span>
+                  <span class="src"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>纪要-1204.md</span>
+                </div>
+                <div class="li">
+                  <span class="idx num">2</span>
+                  <p>本地源同步补齐断点续传，大文件不再整包重下</p>
+                  <span class="by">12-10</span>
+                  <span class="src"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>2026-Q4 规划.md</span>
+                </div>
+                <div class="li">
+                  <span class="idx num">3</span>
+                  <p>模板库接入模板市场审核流，本地与远端共用校验</p>
+                  <span class="by">12-11</span>
+                  <span class="src"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>纪要-1127.md</span>
+                </div>
+              </div>
+
+              <div class="foot-note">
+                <svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5H5.5A1.5 1.5 0 0 0 4 6v2M16 4.5h2.5A1.5 1.5 0 0 1 20 6v2M8 19.5H5.5A1.5 1.5 0 0 1 4 18v-2M16 19.5h2.5a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg>
+                引用 4 份文档 · 已核对原始纪要 · 生成于 2026-12-04 14:20
+              </div>
+            </div>
+
+            <div class="tools">
+              <button class="tool" type="button"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h3M4 12h3M4 17.5h3"/><path d="M10 6.5h10M10 12h10M10 17.5h6"/></svg>摘要</button>
+              <button class="tool" type="button"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h4L19 9.5a2.4 2.4 0 0 0-3.4-3.4L4.5 17Z"/><path d="m13.8 7.2 3.4 3.4"/></svg>改写</button>
+              <button class="tool" type="button"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h8M7.5 4v2M9.8 6c-.6 4-3 7-6.3 8.4M6 9.6c1 2.2 2.9 3.9 5.2 4.8"/><path d="M12.5 20l3.8-9 3.7 9M14 16.8h4.6"/></svg>翻译</button>
+              <button class="tool" type="button"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 8l4-4 4 4"/><path d="M5 14v4.5h14V14"/></svg>导出周报</button>
+              <button class="tool" type="button"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/><path d="M12 8v5M9.5 10.5h5"/></svg>继续追问</button>
+            </div>
+
+            <div class="sugg">
+              <span><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.5h6M10 19.5h4"/><path d="M12 3.5a5.5 5.5 0 0 1 3.4 9.8c-.5.4-.8 1-.8 1.7H9.4c0-.7-.3-1.3-.8-1.7A5.5 5.5 0 0 1 12 3.5Z"/></svg>给每条补上负责人和截止日期</span>
+              <span><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.5h6M10 19.5h4"/><path d="M12 3.5a5.5 5.5 0 0 1 3.4 9.8c-.5.4-.8 1-.8 1.7H9.4c0-.7-.3-1.3-.8-1.7A5.5 5.5 0 0 1 12 3.5Z"/></svg>把风险段单独发给架构组</span>
+              <span><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.5h6M10 19.5h4"/><path d="M12 3.5a5.5 5.5 0 0 1 3.4 9.8c-.5.4-.8 1-.8 1.7H9.4c0-.7-.3-1.3-.8-1.7A5.5 5.5 0 0 1 12 3.5Z"/></svg>按 Q4 规划重排优先级</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="box">
+          <div class="ph">继续追问，或输入 / 调用指令（引用、总结、翻译…）</div>
+          <div class="row">
+            <button class="cbtn" type="button" aria-label="添加附件"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 11.5 12.4 18.6a4.6 4.6 0 0 1-6.5-6.5l7.1-7.1a3.1 3.1 0 0 1 4.4 4.4l-7.1 7.1a1.5 1.5 0 0 1-2.2-2.2l6.6-6.5"/></svg></button>
+            <button class="cbtn" type="button" aria-label="插入引用"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5H5.5A1.5 1.5 0 0 0 4 6v2M16 4.5h2.5A1.5 1.5 0 0 1 20 6v2M8 19.5H5.5A1.5 1.5 0 0 1 4 18v-2M16 19.5h2.5a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg></button>
+            <span class="model-chip"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z"/><path d="M4 8l8 4.5L20 8"/><path d="M12 12.5v8"/></svg>GPT-5 · 高<svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+            <span class="model-chip"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3.2 2"/></svg>深度思考<svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+            <button class="send" type="button" aria-label="发送"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12 20 4.5 15.8 20l-3.6-6.3L4.5 12Z"/><path d="m12.2 13.7 7.8-9.2"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="ctx" aria-label="上下文面板">
+      <div class="ctx-h">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4.5 12.2 12 16l7.5-3.8"/><path d="M4.5 16.4 12 20.2l7.5-3.8"/></svg>
+        <h2>上下文</h2>
+        <div class="spacer"></div>
+        <span class="tag">4 份</span>
+        <button class="ib" type="button" aria-label="收起面板"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      </div>
+      <div class="ctx-b">
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/></svg>引用文件<span class="act">全部加入<svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></div>
+          <div class="fitem"><span class="ft md"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg></span><span class="grow"><b>2026-Q4 规划.md</b><small>12.4 KB · 被引用 5 处</small></span></div>
+          <div class="fitem"><span class="ft md"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg></span><span class="grow"><b>纪要-1204.md</b><small>3.1 KB · 被引用 4 处</small></span></div>
+          <div class="fitem"><span class="ft docx"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 12h7M8.5 15h7M8.5 18h4"/></svg></span><span class="grow"><b>周会议纪要汇编.docx</b><small>48.6 KB · 被引用 2 处</small></span></div>
+          <div class="fitem"><span class="ft xlsx"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="1.8"/><path d="M4 9.5h16M4 14.5h16M10 9.5v10M14.5 9.5v10"/></svg></span><span class="grow"><b>迭代看板-12月.xlsx</b><small>86.2 KB · 被引用 1 处</small></span></div>
+          <div class="fitem"><span class="ft pdf"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M9 17.5v-5h1.9a1.8 1.8 0 0 1 0 3.6H9"/></svg></span><span class="grow"><b>客户回访纪要.pdf</b><small>1.8 MB · 被引用 1 处</small></span></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5A3 3 0 0 0 6 7.5v.3A2.8 2.8 0 0 0 4.5 13v.8A2.7 2.7 0 0 0 9 19.5c.8 0 1.6-.3 2.1-.9V5.4A2.5 2.5 0 0 0 8.6 4.5Z"/><path d="M15 4.5a3 3 0 0 1 3 3v.3a2.8 2.8 0 0 1 1.5 5.2v.8a2.7 2.7 0 0 1-4.5 2.7c-.8 0-1.6-.3-2.1-.9V5.4A2.5 2.5 0 0 1 15 4.5Z"/></svg>记忆<span class="act">管理</span></div>
+          <div class="memo"><span class="mi"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5A3 3 0 0 0 6 7.5v.3A2.8 2.8 0 0 0 4.5 13v.8A2.7 2.7 0 0 0 9 19.5c.8 0 1.6-.3 2.1-.9V5.4A2.5 2.5 0 0 0 8.6 4.5Z"/><path d="M15 4.5a3 3 0 0 1 3 3v.3a2.8 2.8 0 0 1 1.5 5.2v.8a2.7 2.7 0 0 1-4.5 2.7c-.8 0-1.6-.3-2.1-.9V5.4A2.5 2.5 0 0 1 15 4.5Z"/></svg></span><span class="grow"><b>研发偏好</b><small>中文回答、结论先行、每条给出处</small></span></div>
+          <div class="memo"><span class="mi star"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.3 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg></span><span class="grow"><b>周报模板</b><small>进展 / 风险 / 下周计划，三段式</small></span></div>
+          <div class="memo"><span class="mi star"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.3 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg></span><span class="grow"><b>团队成员</b><small>林越（后端）、周未（设计）、沈栖（前端）</small></span></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>本次用量</div>
+          <div class="usage">
+            <div class="row"><span class="mut t3">Tokens</span><b class="num">18,420</b><span class="spacer"></span><span class="mut t2">/ 42,600</span></div>
+            <div class="bar"><i style="width:43%"></i></div>
+            <div class="row" style="margin-top:10px"><span class="mut t3">上下文占用</span><b class="num">61%</b><span class="spacer"></span><span class="mut t2">4 份文档</span></div>
+            <div class="bar ok"><i style="width:61%"></i></div>
+            <div class="row" style="margin-top:10px"><span class="mut t3">首字延迟</span><b class="num">1.8s</b><span class="spacer"></span><span class="mut t2">总用时 18.4s</span></div>
+            <div class="bar warn"><i style="width:22%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="ctx-foot"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z"/><path d="M4 8l8 4.5L20 8"/></svg>本地索引已同步 · 12-04 14:19</div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

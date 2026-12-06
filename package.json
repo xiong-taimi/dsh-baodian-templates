@@ -1,0 +1,13 @@
+{
+  "name": "dsh-baodian-templates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "爆点设计台 模板源码仓库：一套模板一个目录，CI 自动校验、签名、发布",
+  "scripts": {
+    "check": "node build.cjs --check-only",
+    "build": "node build.cjs",
+    "pack": "node publish.cjs pack",
+    "publish": "node publish.cjs publish"
+  },
+  "license": "CC0-1.0"
+}

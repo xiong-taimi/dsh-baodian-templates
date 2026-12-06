@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "type": "template",
+  "title": {
+    "zh": "小豆 · 语音 AI 伙伴",
+    "en": "Xiaodou · Voice AI Companion"
+  },
+  "description": {
+    "zh": "语音优先的 AI 陪伴 App：沉浸式语音通话、智能体广场、图文理解对话三屏。",
+    "en": "A voice-first AI companion app: live call screen, agent plaza and multimodal chat."
+  },
+  "kind": "app",
+  "screens": [
+    {
+      "file": "voice.html",
+      "title": {
+        "zh": "语音通话",
+        "en": "Voice Call"
+      }
+    },
+    {
+      "file": "agents.html",
+      "title": {
+        "zh": "智能体广场",
+        "en": "Agents"
+      }
+    },
+    {
+      "file": "chat.html",
+      "title": {
+        "zh": "图文对话",
+        "en": "Chat"
+      }
+    }
+  ],
+  "style": "custom",
+  "lang": "zh",
+  "license": "CC0-1.0",
+  "author": {
+    "name": "爆点模板"
+  },
+  "ai": {
+    "generated": true,
+    "tool": "dsh-frontend-workbench@1.0.0"
+  }
+}

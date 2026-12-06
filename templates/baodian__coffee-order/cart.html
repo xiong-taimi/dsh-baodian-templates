@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>确认订单 · 小蓝咖啡</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="cart-page">
+<header class="mp-top">
+  <div class="mp-status"><span class="num">8:24</span><span class="mp-sys"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg></span></div>
+  <div class="mp-nav"><a class="mp-back" href="menu.html" aria-label="返回点单"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>确认订单</h1></div>
+</header>
+
+<main class="mp-page">
+  <section class="pickup-mode" aria-label="取餐方式">
+    <div class="pm on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 20.5h6"/><path d="M12.5 3.5l-2.5 8M18.5 4l-4.5 7.5"/></svg><span><b>到店自取</b><small>约 6 分钟 · 免费</small></span></div>
+    <div class="pm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg><span><b>外送到工位</b><small>约 28 分钟 · +¥3</small></span></div>
+  </section>
+
+  <section class="card shop-card">
+    <div class="shop-row">
+      <svg class="shop-ico" viewBox="0 0 40 40" aria-hidden="true">
+<path d="M8 15v20h24V15" fill="#FFFFFF" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M5 12.5l3-6h24l3 6z" fill="#002FA7" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M5 12.5q3 3.5 6 0t6 0 6 0 6 0 6 0" fill="#FFFFFF" stroke="#16233F" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="13" y="20" width="14" height="9" rx="1.5" fill="#E6EBF9" stroke="#16233F" stroke-width="1.5"/>
+<path d="M15.5 27c.8-2 2.4-3 4.5-3s3.7 1 4.5 3z" fill="#FFFFFF" stroke="#16233F" stroke-width="1.2"/>
+</svg>
+      <div class="shop-txt">
+        <p class="shop-name serif">近铁城市广场店</p>
+        <p class="shop-sub"><svg class="ico xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>近铁城市广场 B1 层 · 376m</p>
+      </div>
+      <span class="shop-time"><svg class="ico xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>约 6 分钟</span>
+    </div>
+  </section>
+
+  <div class="hint"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>下单后约 <b>6 分钟</b> 出杯，高峰期请留意叫号屏</span></div>
+
+  <section class="card items">
+    <header class="card-head"><h2>已选 3 件</h2><button class="text-btn">清空</button></header>
+
+    <div class="line">
+      <div class="pic"><svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 21h24l-2.4 30a3.5 3.5 0 0 1-3.5 3.2H25.9a3.5 3.5 0 0 1-3.5-3.2z" fill="#F6E9D8" stroke="#16233F" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.4 21h27.2v5.2H18.4z" fill="#002FA7" stroke="#16233F" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 26h20l-1.8 24.6a2.6 2.6 0 0 1-2.6 2.4H26.4a2.6 2.6 0 0 1-2.6-2.4z" fill="#FFFFFF"/><path d="M22.6 30h18.8l-1.4 20.4a2 2 0 0 1-2 1.8H26a2 2 0 0 1-2-1.8z" fill="#F3DCC0" opacity=".9"/><path d="M44 26l6-10" fill="none" stroke="#16233F" stroke-width="1.8" stroke-linecap="round"/><path d="M42.5 15.5h9" stroke="#E60012" stroke-width="3" stroke-linecap="round"/><path d="M27 43c3.4-2.4 8-2.4 11.4 0" fill="none" stroke="#C08B58" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="36" r="1.6" fill="#C9A277"/><circle cx="37" cy="38.5" r="1.4" fill="#C9A277"/></svg></div>
+      <div class="line-body">
+        <h3>冰吸生椰拿铁</h3>
+        <p class="spec-txt">大杯 · 冰 · 少少甜</p>
+        <div class="line-foot"><span class="price"><small>¥</small>19.9</span><div class="stepper"><button class="step minus" aria-label="冰吸生椰拿铁减一杯"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11"/></svg></i></button><span class="qty">1</span><button class="step plus" aria-label="冰吸生椰拿铁加一杯"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v11M6.5 12h11"/></svg></i></button></div></div>
+      </div>
+    </div>
+
+    <div class="opts">
+      <p class="opt-label">杯型</p>
+      <div class="opt-row"><button class="chip"><span>中杯</span></button><button class="chip on" aria-pressed="true"><span>大杯</span></button><button class="chip"><span>超大杯 +3</span></button></div>
+      <p class="opt-label">甜度</p>
+      <div class="opt-row"><button class="chip"><span>标准糖</span></button><button class="chip on" aria-pressed="true"><span>少少甜</span></button><button class="chip"><span>无糖</span></button><button class="chip"><span>另加糖浆</span></button></div>
+      <p class="opt-label">加料</p>
+      <div class="opt-row"><button class="chip on" aria-pressed="true"><span>厚椰乳 +2</span></button><button class="chip"><span>燕麦奶 +4</span></button><button class="chip"><span>咖啡底 +5</span></button><button class="chip"><span>加冰 +1</span></button></div>
+    </div>
+
+    <hr class="dash">
+
+    <div class="line">
+      <div class="pic gold"><svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 24h28v26a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="#FFFFFF" stroke="#16233F" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="32" cy="24" rx="14" ry="5" fill="#D9AA70" stroke="#16233F" stroke-width="1.7"/><ellipse cx="32" cy="23.4" rx="10" ry="3.2" fill="#F3E0C4"/><path d="M32 20.6c1.9 1.4 2.9 2.6 2.9 3.7a2.9 2.9 0 0 1-5.8 0c0-1.1 1-2.3 2.9-3.7z" fill="#FFFFFF" stroke="#16233F" stroke-width="1.1" stroke-linejoin="round"/><path d="M27 26.4c-2.2.4-3.6 1.3-4.4 2.6M37 26.4c2.2.4 3.6 1.3 4.4 2.6" fill="none" stroke="#C08B58" stroke-width="1.6" stroke-linecap="round"/><path d="M46 30h4.5a4 4 0 0 1 0 8H46" fill="none" stroke="#16233F" stroke-width="1.7"/></svg></div>
+      <div class="line-body">
+        <h3>丝绒拿铁</h3>
+        <p class="spec-txt">大杯 · 热 · 不加糖</p>
+        <div class="line-foot"><span class="price"><small>¥</small>16.9</span><div class="stepper"><button class="step minus" aria-label="丝绒拿铁减一杯"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11"/></svg></i></button><span class="qty">1</span><button class="step plus" aria-label="丝绒拿铁加一杯"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v11M6.5 12h11"/></svg></i></button></div></div>
+      </div>
+    </div>
+
+    <hr class="dash">
+
+    <div class="line">
+      <div class="pic gold"><svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#16233F" stroke-width="2"/><path d="M13 38c0-13.3 8.6-23 19-23s19 9.7 19 23c0 4.4-3.4 7.4-7.4 6.2-6.4-1.9-8.4-6.2-11.6-6.2s-5.2 4.3-11.6 6.2C16.4 45.4 13 42.4 13 38z" fill="#E7B169" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/><path d="M23 19c-2.2 6-2.2 13.4 0 18.6M32 15.6c-2.2 7-2.2 15 0 21M41 19c2.2 6 2.2 13.4 0 18.6" fill="none" stroke="#16233F" stroke-width="1.3" opacity=".6"/></svg></div>
+      <div class="line-body">
+        <h3>厚切可颂</h3>
+        <p class="spec-txt">原味 · 加热</p>
+        <div class="line-foot"><span class="price"><small>¥</small>12</span><div class="stepper"><button class="step minus" aria-label="厚切可颂减一个"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11"/></svg></i></button><span class="qty">1</span><button class="step plus" aria-label="厚切可颂加一个"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v11M6.5 12h11"/></svg></i></button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card coupons">
+    <header class="card-head"><h2>优惠</h2><span class="muted small">2 张可用</span></header>
+    <div class="cp">
+      <span class="cp-tag">满减</span>
+      <span class="cp-main"><b>满 30 减 5</b><small>本单已减 ¥5</small></span>
+      <span class="cp-ok"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9"/></svg></span>
+    </div>
+    <div class="cp">
+      <span class="cp-tag gold">第二杯</span>
+      <span class="cp-main"><b>第二杯半价</b><small>丝绒拿铁可享 · 再省 ¥8.5</small></span>
+      <span class="cp-ok"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9"/></svg></span>
+    </div>
+    <div class="cp off">
+      <span class="cp-tag gray">会员</span>
+      <span class="cp-main"><b>会员日 8.8 折</b><small>还差 ¥2.6 可用</small></span>
+      <span class="cp-no">未满足</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <header class="card-head"><h2>口味备注</h2><span class="muted small">给咖啡师看</span></header>
+    <div class="quick">
+      <button class="chip pill on" aria-pressed="true"><span>不要香菜</span></button>
+      <button class="chip pill on" aria-pressed="true"><span>多冰</span></button>
+      <button class="chip pill"><span>奶泡厚一点</span></button>
+      <button class="chip pill"><span>杯套单独放</span></button>
+    </div>
+    <div class="note"><p>拿铁请做温一点，谢谢</p><span class="num">10/50</span></div>
+  </section>
+
+  <section class="card sum">
+    <p><span>商品小计</span><span class="num">¥48.8</span></p>
+    <p><span><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.4"/></svg>满 30 减 5</span><span class="num minus">−¥5</span></p>
+    <p><span>第二杯半价</span><span class="num minus">−¥8.5</span></p>
+    <p><span>打包费</span><span class="muted">到店自取不收</span></p>
+  </section>
+
+  <section class="card pay">
+    <p class="pay-row"><span class="pay-l"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>支付方式</span><span class="pay-r">小蓝钱包 <svg class="ico xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></p>
+    <hr class="dash">
+    <p class="pay-row"><span class="pay-l"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 20.5z"/><path d="M9 8.5h6M9 12.5h6"/></svg>发票</span><span class="pay-r">需要电子发票 <svg class="ico xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></p>
+  </section>
+</main>
+
+<div class="mp-actionbar">
+  <div class="total"><p>合计 <b class="num">¥35.3</b></p><small>已优惠 ¥13.5</small></div>
+  <a class="btn-primary go" href="pickup.html">提交订单</a>
+</div>
+
+<style>
+.cart-page .mp-page { padding-top: 10px; padding-bottom: 140px; }
+.hint { margin-bottom: 12px; }
+.pickup-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.pm { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 10px; border-radius: var(--radius-md); border: 1.5px solid var(--color-line); background: var(--color-surface); color: var(--color-muted); text-align: left; transition: border-color .18s ease, background-color .18s ease; }
+.pm b { display: block; font-family: var(--font-serif); font-size: var(--text-md); color: var(--color-text); line-height: 1.3; }
+.pm small { display: block; font-size: var(--text-xs); line-height: 1.3; }
+.pm.on { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary); }
+.pm.on b { color: var(--color-primary); }
+.pm.on small { color: var(--color-muted); }
+
+.shop-card { padding: 12px 14px; }
+.shop-row { display: flex; align-items: center; gap: 10px; }
+.shop-ico { width: 40px; height: 40px; flex-shrink: 0; }
+.shop-txt { flex: 1; min-width: 0; }
+.shop-name { font-family: var(--font-serif); font-size: var(--text-body); font-weight: 700; }
+.shop-sub { display: flex; align-items: center; gap: 3px; margin-top: 1px; font-size: var(--text-sm); color: var(--color-muted); }
+.shop-time { display: inline-flex; align-items: center; gap: 3px; font-size: var(--text-sm); color: var(--color-primary); font-weight: 600; }
+
+.text-btn { height: 44px; min-width: 44px; padding: 0 2px 0 12px; margin: -10px -2px -10px 0; font-size: var(--text-md); color: var(--color-muted); }
+.line { display: flex; gap: 12px; }
+.line .pic { width: 66px; height: 66px; border-radius: 14px; }
+.line .cup { width: 60px; height: 60px; }
+.line-body { flex: 1; min-width: 0; }
+.line-body h3 { font-family: var(--font-serif); font-size: var(--text-body); font-weight: 700; line-height: 1.35; }
+.spec-txt { font-size: var(--text-sm); color: var(--color-muted); margin-top: 1px; }
+.line-foot { display: flex; align-items: center; justify-content: space-between; height: 40px; margin-top: 2px; }
+.line-foot .price { font-size: var(--text-lg); color: var(--color-text); }
+
+.opts { margin-top: 10px; padding: 8px 12px 6px; border-radius: var(--radius-md); background: var(--color-paper); }
+.opt-label { font-size: var(--text-sm); color: var(--color-muted); margin-top: 4px; }
+.opt-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+.coupons { padding-bottom: 6px; }
+.cp { display: flex; align-items: center; gap: 10px; padding: 9px 0; }
+.cp + .cp { border-top: 1px dashed var(--color-line); }
+.cp-tag { flex-shrink: 0; padding: 3px 6px; border-radius: 5px; background: var(--color-accent); color: var(--color-on-primary); font-size: var(--text-xs); font-weight: 600; }
+.cp-tag.gold { background: var(--color-gold); color: #4A3300; }
+.cp-tag.gray { background: var(--color-paper); color: var(--color-muted); }
+.cp-main { flex: 1; min-width: 0; }
+.cp-main b { display: block; font-size: var(--text-md); font-weight: 600; }
+.cp-main small { display: block; font-size: var(--text-xs); color: var(--color-muted); }
+.cp-ok { color: var(--color-primary); }
+.cp-off .cp-main b, .cp.off .cp-main b { color: var(--color-muted); font-weight: 400; }
+.cp-no { flex-shrink: 0; padding: 2px 7px; border-radius: var(--radius-full); border: 1px solid var(--color-line); font-size: var(--text-xs); color: var(--color-muted); }
+
+.quick { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.note { position: relative; margin-top: 8px; min-height: 72px; padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--color-line); background: var(--color-paper); font-size: var(--text-md); }
+.note span { position: absolute; right: 12px; bottom: 8px; font-size: var(--text-xs); color: var(--color-muted); }
+
+.sum p { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-md); line-height: 2; }
+.sum p > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.sum .ico { color: var(--color-accent); }
+.sum .minus { color: var(--color-accent); font-weight: 600; }
+
+.pay { padding-top: 6px; padding-bottom: 6px; }
+.pay-row { display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: var(--text-md); }
+.pay-l { display: inline-flex; align-items: center; gap: 8px; }
+.pay-l .ico { color: var(--color-primary); }
+.pay-r { display: inline-flex; align-items: center; gap: 4px; color: var(--color-muted); }
+
+.total { flex: 1; }
+.total p { font-size: var(--text-md); }
+.total b { font-size: var(--text-xl); color: var(--color-accent); }
+.total small { display: block; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.2; }
+.go { min-width: 150px; }
+</style>
+</body>
+</html>

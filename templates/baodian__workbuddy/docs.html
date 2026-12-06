@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="desktop">
+<title>文档协作 · WorkBuddy</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.body { grid-template-columns: 246px minmax(0, 1fr) 302px; }
+.tree { flex: 1; min-height: 0; overflow: auto; padding: var(--space-2) 8px var(--space-4); }
+.tnode { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; border-radius: var(--radius-sm); font-size: var(--text-xs); color: var(--color-text-2); }
+.tnode:hover { background: rgba(23, 26, 33, .05); }
+.tnode.on { background: var(--color-primary-soft); color: var(--color-primary-deep); font-weight: 600; }
+.tnode .caret { width: 14px; height: 14px; display: grid; place-items: center; color: var(--color-faint); flex: none; }
+.tnode .caret svg { transition: transform var(--dur) var(--ease); }
+.tnode .caret.open svg { transform: rotate(90deg); }
+.tnode .fi { width: 16px; height: 16px; flex: none; }
+.tnode .fi.md { color: var(--color-file-md); }
+.tnode .fi.docx { color: var(--color-file-docx); }
+.tnode .fi.xlsx { color: var(--color-file-xlsx); }
+.tnode .fi.pdf { color: var(--color-file-pdf); }
+.tnode .fi.dir { color: var(--color-faint); }
+.tnode .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tnode .sz { font-size: var(--text-2xs); color: var(--color-faint); }
+.tnode.l1 { padding-left: 8px; }
+.tnode.l2 { padding-left: 22px; }
+.tnode.l3 { padding-left: 36px; }
+.tnode.l4 { padding-left: 50px; }
+
+.doc { flex: 1; min-height: 0; overflow: auto; padding: var(--space-4) var(--space-7) var(--space-7); }
+.page { max-width: 780px; margin: 0 auto; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: var(--space-6) var(--space-7) var(--space-7); }
+.doc-h1 { font-family: var(--font-serif); font-size: var(--text-hero); font-weight: 700; letter-spacing: .01em; margin: 0 0 6px; line-height: 1.3; }
+.doc-meta { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-3); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-line); font-size: var(--text-xs); color: var(--color-faint); }
+.doc-meta .who { display: inline-flex; align-items: center; gap: 6px; }
+.doc-h2 { font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 600; margin: var(--space-5) 0 var(--space-2); padding-left: 10px; border-left: 3px solid var(--color-primary); line-height: 1.4; }
+.doc-h3 { font-family: var(--font-serif); font-size: var(--text-md); font-weight: 600; margin: var(--space-4) 0 var(--space-2); }
+.doc p { font-size: var(--text-md); line-height: 1.8; color: var(--color-text-2); margin: 0 0 var(--space-3); }
+.doc p b { color: var(--color-text); font-weight: 600; }
+.quote { position: relative; margin: var(--space-3) 0; padding: var(--space-3) var(--space-4) var(--space-3) var(--space-7); background: var(--color-primary-soft); border-left: 3px solid var(--color-primary); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.quote .qm { position: absolute; left: 12px; top: 8px; font-family: var(--font-serif); font-size: 30px; line-height: 1; color: var(--color-primary); opacity: .45; }
+.quote p { margin: 0; color: var(--color-text); font-size: var(--text-sm); line-height: 1.8; }
+.quote cite { display: block; margin-top: 6px; font-size: var(--text-2xs); color: var(--color-muted); font-style: normal; }
+.task { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; }
+.task + .task { border-top: 1px dashed var(--color-line-soft); }
+.chk { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--color-track); flex: none; margin-top: 3px; display: grid; place-items: center; background: var(--color-surface); }
+.chk.done { background: var(--color-primary); border-color: var(--color-primary); }
+.chk.done svg { color: #fff; }
+.task .tx { font-size: var(--text-sm); line-height: 1.65; color: var(--color-text-2); }
+.task .tx b { color: var(--color-text); font-weight: 600; }
+.task.done .tx { color: var(--color-faint); text-decoration: line-through; text-decoration-color: var(--color-track); }
+.task .who2 { font-size: var(--text-2xs); color: var(--color-faint); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+.tbl { width: 100%; border-collapse: collapse; margin: var(--space-3) 0; font-size: var(--text-xs); }
+.tbl th { text-align: left; padding: 7px 10px; background: var(--color-bg); border: 1px solid var(--color-line); font-weight: 600; color: var(--color-text-2); font-family: var(--font-serif); }
+.tbl td { padding: 6px 10px; border: 1px solid var(--color-line); color: var(--color-text-2); }
+.tbl tr:nth-child(even) td { background: var(--color-paper); }
+.tbl td b { color: var(--color-text); font-weight: 600; }
+.ai-note { display: flex; gap: 10px; padding: 12px 14px; margin: var(--space-4) 0; border-radius: var(--radius-md); background: linear-gradient(120deg, #F3F7FF, #EDF2FE); border: 1px solid var(--color-primary-line); }
+.ai-note .sp { width: 22px; height: 22px; border-radius: var(--radius-sm); background: var(--color-primary); color: #fff; display: grid; place-items: center; flex: none; }
+.ai-note .tx { font-size: var(--text-sm); line-height: 1.75; color: var(--color-text-2); }
+.ai-note .tx b { color: var(--color-text); }
+.doc-foot { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-line); font-size: var(--text-2xs); color: var(--color-faint); }
+.outline { list-style: none; margin: 0; padding: 0; }
+.outline li { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 6px; border-radius: var(--radius-sm); font-size: var(--text-xs); color: var(--color-text-2); }
+.outline li:hover { background: var(--color-bg); }
+.outline li.on { color: var(--color-primary-deep); font-weight: 600; background: var(--color-primary-soft); }
+.outline .lv { font-size: var(--text-2xs); color: var(--color-faint); font-family: var(--font-mono); }
+.outline .lc { margin-left: auto; font-size: var(--text-2xs); color: var(--color-faint); }
+.sumitem { display: flex; gap: 8px; padding: 7px 0; }
+.sumitem + .sumitem { border-top: 1px dashed var(--color-line-soft); }
+.sumitem .b { width: 5px; height: 5px; border-radius: 50%; background: var(--color-primary); margin-top: 7px; flex: none; }
+.sumitem p { margin: 0; font-size: var(--text-xs); line-height: 1.7; color: var(--color-text-2); }
+.collab { display: flex; align-items: center; }
+.collab .av { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--color-surface); margin-left: -7px; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; }
+.collab .av:first-child { margin-left: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="titlebar">
+    <div class="lights" aria-hidden="true">
+      <svg viewBox="0 0 54 12" width="54" height="12"><circle cx="6" cy="6" r="5.2" fill="#FF5F57"/><circle cx="27" cy="6" r="5.2" fill="#FEBC2E"/><circle cx="48" cy="6" r="5.2" fill="#28C840"/></svg>
+    </div>
+    <div class="brand">
+      <span class="mark"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 7.8v8.4L12 20.5 4 16.2V7.8Z"/><path d="M4 7.8 12 12l8-4.2M12 12v8.5"/></svg></span>
+      <b>WorkBuddy</b><span class="ver">1.4.2</span>
+    </div>
+    <nav class="tabs" aria-label="主标签">
+      <a class="tab" href="workspace.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/><path d="M8 10.5h8"/></svg>AI 对话</a>
+      <a class="tab on" href="docs.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4"/><path d="M9 12.5h6M9 16h4"/></svg>文档</a>
+      <a class="tab" href="settings.html"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.4M12 18.1v2.4M20.5 12h-2.4M5.9 12H3.5M18 6l-1.7 1.7M7.7 16.3 6 18M18 18l-1.7-1.7M7.7 7.7 6 6"/></svg>设置</a>
+    </nav>
+    <div class="spacer"></div>
+    <label class="search"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>在文档中搜索</span><span class="kbd">⌘F</span></label>
+    <button class="ib" type="button" aria-label="历史版本"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M4 5.5v4h4"/></svg></button>
+    <button class="ib" type="button" aria-label="更多操作"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+
+  <div class="body">
+
+    <aside class="rail" aria-label="文档侧栏">
+      <div class="rail-top">
+        <button class="ws" type="button">
+          <span class="mark"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/><path d="M3.5 9h17"/></svg></span>
+          <span class="grow"><b>研发中心 · 文档库</b><small>38 文档 · 本地源已挂载</small></span>
+          <svg class="ic-12 chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+        </button>
+        <div class="rail-actions">
+          <button class="btn primary" type="button"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建文档</button>
+          <button class="btn" type="button" aria-label="导入"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tree">
+        <div class="tnode l1"><span class="caret open"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span><svg class="fi dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/><path d="M3.5 9h17"/></svg><span class="nm">2026-Q4 规划</span><span class="sz">14</span></div>
+        <div class="tnode l2 on"><svg class="fi md" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg><span class="nm">2026-Q4 规划.md</span><span class="sz">12.4 KB</span></div>
+        <div class="tnode l2"><svg class="fi md" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 13h7M8.5 16h5"/></svg><span class="nm">里程碑拆解.md</span><span class="sz">8.7 KB</span></div>
+        <div class="tnode l2"><svg class="fi xlsx" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="1.8"/><path d="M4 9.5h16M4 14.5h16M10 9.5v10M14.5 9.5v10"/></svg><span class="nm">资源投入表.xlsx</span><span class="sz">86.2 KB</span></div>
+        <div class="tnode l2"><svg class="fi docx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 12h7M8.5 15h7M8.5 18h4"/></svg><span class="nm">评审纪要.docx</span><span class="sz">31.0 KB</span></div>
+
+        <div class="tnode l1"><span class="caret open"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span><svg class="fi dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/><path d="M3.5 9h17"/></svg><span class="nm">周会纪要</span><span class="sz">6</span></div>
+        <div class="tnode l2 on"><svg class="fi md" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg><span class="nm">纪要-1204.md</span><span class="sz">3.1 KB</span></div>
+        <div class="tnode l2"><svg class="fi md" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 13h7M8.5 16h5"/></svg><span class="nm">纪要-1127.md</span><span class="sz">2.8 KB</span></div>
+        <div class="tnode l2"><svg class="fi md" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 13h7M8.5 16h5"/></svg><span class="nm">纪要-1125.md</span><span class="sz">2.6 KB</span></div>
+
+        <div class="tnode l1"><span class="caret"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span><svg class="fi dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/><path d="M3.5 9h17"/></svg><span class="nm">客户回访</span><span class="sz">5</span></div>
+        <div class="tnode l1"><span class="caret"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span><svg class="fi dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/><path d="M3.5 9h17"/></svg><span class="nm">设计规范</span><span class="sz">9</span></div>
+        <div class="tnode l1"><span class="caret"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span><svg class="fi dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h5l2 2.5h10v9.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5Z"/><path d="M3.5 9h17"/></svg><span class="nm">归档</span><span class="sz">4</span></div>
+      </div>
+
+      <div class="rail-foot">
+        <span class="avatar"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".22"/><circle cx="8.9" cy="10.2" r="1.4" fill="currentColor"/><circle cx="15.1" cy="10.2" r="1.4" fill="currentColor"/><path d="M8.6 15.6h6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></span>
+        <span class="grow"><b>陈叙</b><small>3 人协作中 · 已自动保存</small></span>
+        <button class="ib" type="button" aria-label="同步"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.3 6.3L4 8.5"/><path d="M4 4.5v4h4"/><path d="M4 12.5a8 8 0 0 0 13.7 5.2L20 15.5"/><path d="M20 19.5v-4h-4"/></svg></button>
+      </div>
+    </aside>
+
+    <main class="stage" aria-label="文档编辑器">
+      <header class="stage-head">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--color-file-md)"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg>
+        <h1>2026-Q4 规划.md</h1>
+        <span class="sub">/ 2026-Q4 规划</span>
+        <div class="spacer"></div>
+        <div class="collab" aria-label="协作成员">
+          <span class="av" style="background:linear-gradient(140deg,#2457F5,#6B8CFF)">陈</span>
+          <span class="av" style="background:linear-gradient(140deg,#B7791F,#E0A94A)">林</span>
+          <span class="av" style="background:linear-gradient(140deg,#0E8F7E,#4FC0AE)">周</span>
+        </div>
+        <span class="tag"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>已保存 · 刚刚</span>
+        <button class="btn sm" type="button"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H12l-4.5 3.6V15.5H4z"/><path d="M12 8v5M9.5 10.5h5"/></svg>评论 4</button>
+        <button class="btn sm" type="button" aria-label="更多"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+      </header>
+
+      <div class="doc">
+        <article class="page">
+          <h1 class="doc-h1">2026-Q4 规划</h1>
+          <div class="doc-meta">
+            <span class="who"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 19.5c.7-3.6 3.4-5.6 7-5.6s6.3 2 7 5.6"/></svg>陈叙 修订</span>
+            <span>2026-12-04 14:32</span>
+            <span>共 4,182 字</span>
+            <span>阅读 18 次</span>
+          </div>
+
+          <p>本季度研发中心的重心是<b>把设计台做成一条完整的生产线</b>：从模板生产、本地安装、审核上架到团队分发，全链路在本地跑通。下面是三个方向的关键路径与验收口径。</p>
+
+          <div class="quote">
+            <span class="qm" aria-hidden="true">“</span>
+            <p>如果一个模板不能在断网的机器上装好，它就不算做完 —— 我们交付的是文件，不是链接。</p>
+            <cite>周会纪要 11-27 · 沈栖</cite>
+          </div>
+
+          <h2 class="doc-h2">一、本周进展</h2>
+          <div class="task done"><span class="chk done"><svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></svg></span><div><div class="tx">登录中间件接入完成，单点登录覆盖 <b>12 个</b>业务系统</div><div class="who2"><svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 19.5c.7-3.6 3.4-5.6 7-5.6s6.3 2 7 5.6"/></svg>林越 · 12-04</div></div></div>
+          <div class="task done"><span class="chk done"><svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></svg></span><div><div class="tx">设计台模板库支持本地源，安装不再依赖远端仓库</div><div class="who2"><svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 19.5c.7-3.6 3.4-5.6 7-5.6s6.3 2 7 5.6"/></svg>周未 · 12-02</div></div></div>
+          <div class="task done"><span class="chk done"><svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></svg></span><div><div class="tx">爆点设计台首页精修，首屏加载 <b>2.4s → 1.1s</b></div><div class="who2"><svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 19.5c.7-3.6 3.4-5.6 7-5.6s6.3 2 7 5.6"/></svg>沈栖 · 11-27</div></div></div>
+
+          <h2 class="doc-h2">二、风险与阻塞</h2>
+          <div class="task"><span class="chk"></span><div><div class="tx"><b>CI 缓存偶发失败</b>，流水线平均重跑 1.8 次，占用每日发版窗口</div><div class="who2"><svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20.5 20H3.5Z"/><path d="M12 10v4M12 16.6v.1"/></svg>高优先级 · 需在本周内给出绕行方案</div></div></div>
+          <div class="task"><span class="chk"></span><div><div class="tx"><b>上游目录签名轮换</b>，本地缓存的旧签名将在 12-15 后失效</div><div class="who2"><svg class="ic-10" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20.5 20H3.5Z"/><path d="M12 10v4M12 16.6v.1"/></svg>中优先级 · 12-15 前完成轮换</div></div></div>
+
+          <h3 class="doc-h3">里程碑与验收口径</h3>
+          <table class="tbl">
+            <thead><tr><th>里程碑</th><th>负责人</th><th>计划完成</th><th>验收口径</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td><b>登录中间件全量</b></td><td>林越</td><td class="num">12-09</td><td>12 个系统灰度 30% 无异常</td><td><span class="tag pri">进行中</span></td></tr>
+              <tr><td><b>本地源断点续传</b></td><td>周未</td><td class="num">12-10</td><td>10 MB 模板断点后可续传</td><td><span class="tag pri">进行中</span></td></tr>
+              <tr><td><b>模板市场审核流</b></td><td>沈栖</td><td class="num">12-11</td><td>本地源与远端源共用校验</td><td><span class="tag warn">待排期</span></td></tr>
+              <tr><td><b>首页性能二期</b></td><td>沈栖</td><td class="num">12-13</td><td>首屏 LCP 稳定在 1.2s 内</td><td><span class="tag ok">已排期</span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="ai-note">
+            <span class="sp"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.6l5.1-1.9Z"/><path d="m18.4 15.8.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9Z"/></svg></span>
+            <div class="tx"><b>AI 批注</b>：本周进展的 3 条与 11-27、12-02、12-04 三份纪要一致；风险 1「CI 缓存偶发失败」在纪要中记录为「本周内出方案」，但验收口径里还没有对应条目，建议补一行到里程碑表。</div>
+          </div>
+
+          <h2 class="doc-h2">三、下周计划</h2>
+          <div class="task"><span class="chk"></span><div><div class="tx">登录中间件灰度到 <b>30%</b> 流量，观察一周后再全量</div></div></div>
+          <div class="task"><span class="chk"></span><div><div class="tx">本地源同步补齐断点续传，大文件模板不再整包重下</div></div></div>
+          <div class="task"><span class="chk"></span><div><div class="tx">模板库接入模板市场审核流，本地源与远端源共用一套校验</div></div></div>
+
+          <div class="doc-foot">
+            <svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/></svg>
+            2026-Q4 规划.md · 第 7 版 · 引用 4 份纪要
+            <span class="spacer"></span>
+            <svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+            1,284 次阅读
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <aside class="ctx" aria-label="大纲与 AI 摘要">
+      <div class="ctx-h">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4M4 12h4M4 18h4M10 6h10M10 12h10M10 18h10"/></svg>
+        <h2>大纲</h2>
+        <div class="spacer"></div>
+        <button class="ib" type="button" aria-label="收起面板"><svg class="ic-14" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      </div>
+      <div class="ctx-b">
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4M4 12h4M4 18h4M10 6h10M10 12h10M10 18h10"/></svg>本文档结构</div>
+          <ul class="outline">
+            <li class="on"><span class="lv">H1</span>2026-Q4 规划<span class="lc">1 节</span></li>
+            <li><span class="lv">H2</span>一、本周进展<span class="lc">3 项</span></li>
+            <li><span class="lv">H2</span>二、风险与阻塞<span class="lc">2 项</span></li>
+            <li><span class="lv">H3</span>里程碑与验收口径<span class="lc">1 表</span></li>
+            <li><span class="lv">H2</span>三、下周计划<span class="lc">3 项</span></li>
+          </ul>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.6l5.1-1.9Z"/><path d="m18.4 15.8.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9Z"/></svg>AI 摘要<span class="act">重新生成</span></div>
+          <div class="sumitem"><i class="b"></i><p>本页记录 Q4 三个方向的关键路径，共 <b>8 条</b>任务，其中 3 条已完成、5 条待办。</p></div>
+          <div class="sumitem"><i class="b"></i><p>两条阻塞项均与本周发版窗口相关，<b>CI 缓存</b>优先级最高。</p></div>
+          <div class="sumitem"><i class="b"></i><p>里程碑表有 4 行，全部责任人已指派，最晚一项计划在 <b>12-13</b> 完成。</p></div>
+          <div class="sumitem"><i class="b"></i><p>文末建议补一条「CI 缓存绕行方案」的验收口径，与风险段对齐。</p></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/></svg>被引用</div>
+          <div class="fitem"><span class="ft md"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 17.5v-5l2 2.4 2-2.4v5"/></svg></span><span class="grow"><b>纪要-1204.md</b><small>引用本页 · 进展与风险</small></span></div>
+          <div class="fitem"><span class="ft docx"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M8.5 12h7M8.5 15h7M8.5 18h4"/></svg></span><span class="grow"><b>周会议纪要汇编.docx</b><small>引用本页 · 里程碑表</small></span></div>
+          <div class="fitem"><span class="ft pdf"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l4 4V20.5H6z"/><path d="M13 3.5v4h4"/><path d="M9 17.5v-5h1.9a1.8 1.8 0 0 1 0 3.6H9"/></svg></span><span class="grow"><b>客户回访纪要.pdf</b><small>引用本页 · 资源投入</small></span></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 19.5c.7-3.6 3.4-5.6 7-5.6s6.3 2 7 5.6"/></svg>协作状态</div>
+          <div class="fitem"><span class="ft" style="background:var(--color-primary-soft);color:var(--color-primary)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><span class="grow"><b>林越</b><small>正在编辑「里程碑与验收口径」</small></span></div>
+          <div class="fitem"><span class="ft" style="background:var(--color-warn-soft);color:var(--color-warn)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 4 20M4 4l16 16"/></svg></span><span class="grow"><b>周未</b><small>2 条未解决评论</small></span></div>
+          <div class="fitem"><span class="ft" style="background:var(--color-accent-soft);color:var(--color-accent-ink)"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="grow"><b>沈栖</b><small>已审阅 · 无意见</small></span></div>
+        </div>
+      </div>
+      <div class="ctx-foot"><svg class="ic-12" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.6l5.1-1.9Z"/><path d="m18.4 15.8.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9Z"/></svg>AI 摘要基于第 7 版 · 生成于 14:34</div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

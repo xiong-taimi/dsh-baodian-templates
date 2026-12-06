@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>仓库问答 · 码道 · AI 编程助手</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 2.4l1.8 5.2 5.2 1.8-5.2 1.8L11 16.4 9.2 11.2 4 9.4l5.2-1.8z"/><path d="M18.4 14.6l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6.4" cy="5.4" r="2.4"/><circle cx="6.4" cy="18.6" r="2.4"/><circle cx="17.4" cy="9" r="2.4"/><path d="M6.4 7.8v8.4"/><path d="M17.4 11.4c0 3.3-2.6 4.2-6 4.2H9.6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.6 4.6"/></symbol>
+<symbol id="f-ts" viewBox="0 0 24 24"><path d="M6 2.8h7.7L18.6 7.9v13.3H6z" fill="#E4EEFC" stroke="#2F6BD8" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 2.9V8h5" fill="none" stroke="#2F6BD8" stroke-width="1.6" stroke-linejoin="round"/><text x="12.3" y="18.4" font-family="ui-monospace, Menlo, monospace" font-size="7.2" font-weight="700" fill="#2F6BD8" text-anchor="middle">TS</text></symbol>
+<symbol id="f-js" viewBox="0 0 24 24"><path d="M6 2.8h7.7L18.6 7.9v13.3H6z" fill="#FBF1D8" stroke="#B8860B" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 2.9V8h5" fill="none" stroke="#B8860B" stroke-width="1.6" stroke-linejoin="round"/><text x="12.3" y="18.4" font-family="ui-monospace, Menlo, monospace" font-size="7.2" font-weight="700" fill="#A37508" text-anchor="middle">JS</text></symbol>
+<symbol id="f-py" viewBox="0 0 24 24"><path d="M6 2.8h7.7L18.6 7.9v13.3H6z" fill="#E2F2E9" stroke="#2F7A57" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 2.9V8h5" fill="none" stroke="#2F7A57" stroke-width="1.6" stroke-linejoin="round"/><text x="12.3" y="18.4" font-family="ui-monospace, Menlo, monospace" font-size="7.2" font-weight="700" fill="#2F7A57" text-anchor="middle">PY</text></symbol>
+<symbol id="f-rs" viewBox="0 0 24 24"><path d="M6 2.8h7.7L18.6 7.9v13.3H6z" fill="#FAE9E0" stroke="#B0522B" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 2.9V8h5" fill="none" stroke="#B0522B" stroke-width="1.6" stroke-linejoin="round"/><text x="12.3" y="18.4" font-family="ui-monospace, Menlo, monospace" font-size="7.2" font-weight="700" fill="#B0522B" text-anchor="middle">RS</text></symbol>
+<symbol id="f-md" viewBox="0 0 24 24"><path d="M6 2.8h7.7L18.6 7.9v13.3H6z" fill="#EAEEF3" stroke="#5B6779" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 2.9V8h5" fill="none" stroke="#5B6779" stroke-width="1.6" stroke-linejoin="round"/><text x="12.3" y="18.4" font-family="ui-monospace, Menlo, monospace" font-size="7.2" font-weight="700" fill="#5B6779" text-anchor="middle">MD</text></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.6" y="8.6" width="10.8" height="10.8" rx="2.4"/><path d="M15.4 5.6H6.9A2.4 2.4 0 0 0 4.5 8v8.4"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="2.6" y="4" width="18.8" height="16" rx="3"/><path d="M6.6 9.6 9.4 12l-2.8 2.4"/><path d="M11.6 14.8h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.4h16v11.3H12.2l-4.8 3.8v-3.8H4z"/></symbol>
+<symbol id="i-repo" viewBox="0 0 24 24"><path d="M3.8 6.4c0-1.5 1.1-2.7 2.6-2.7h11.2c1.5 0 2.6 1.2 2.6 2.7v7.9c0 1.5-1.1 2.7-2.6 2.7H9.8L6 20.5v-3.5c-1.4 0-2.2-1.1-2.2-2.7z"/><path d="M3.8 9.8h16.4"/></symbol>
+<symbol id="i-diff" viewBox="0 0 24 24"><circle cx="6.2" cy="6" r="2.4"/><circle cx="6.2" cy="18" r="2.4"/><circle cx="17.6" cy="12" r="2.4"/><path d="M6.2 8.4v7.2"/><path d="M17.6 9.6c0 3.4-2.6 4.4-6 4.4H8.6"/></symbol>
+<symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m8 12.3 2.8 2.8 5.4-5.4"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.6 21.4 20.2H2.6z"/><path d="M12 9.5v4.4"/><circle cx="12" cy="16.9" r=".95" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-plus-s" viewBox="0 0 24 24"><path d="M12 5.6v12.8M5.6 12h12.8"/></symbol>
+<symbol id="i-minus-s" viewBox="0 0 24 24"><path d="M5.6 12h12.8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M20.6 3.6 3.4 10.3l7 2.7 2.7 7z"/><path d="m10.4 13 4.8-4.8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.8v3.2"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M18.6 11.2 12 17.8a4.3 4.3 0 0 1-6.1-6.1l7-7a2.9 2.9 0 0 1 4.1 4.1l-7 7a1.5 1.5 0 0 1-2.1-2.1l6.4-6.4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8.6 8-4.6 4 4.6 4"/><path d="m15.4 8 4.6 4-4.6 4"/><path d="m13.6 5.2-3.2 13.6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 6.8v5.4l3.4 2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.9 20.2c1.3-3.8 4-5.6 7.1-5.6s5.8 1.8 7.1 5.6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.4 6 6 6-6 6"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6.4 9.4 5.6 5.6 5.6-5.6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 5.6 18.4 12 8.2 18.4z"/></symbol>
+<symbol id="i-merge" viewBox="0 0 24 24"><circle cx="7" cy="5.6" r="2.3"/><circle cx="7" cy="18.4" r="2.3"/><circle cx="17" cy="12" r="2.3"/><path d="M7 7.9v8.2"/><path d="M17 9.7c0 3.3-2.5 4.3-5.5 4.3H9.5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.4 4.8v4.2h-4.2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.4 19 5.8v5.4c0 4.3-2.9 7.7-7 9.4-4.1-1.7-7-5.1-7-9.4V5.8z"/><path d="m9.2 12 2.1 2.1 3.7-3.7"/></symbol>
+</svg>
+<header class="mp-top">
+  <div class="mp-status">
+    <span class="tnum">9:41</span>
+    <span class="mp-sys">
+      <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg>
+    </span>
+  </div>
+  <div class="mp-nav custom">
+    <span class="logo"><svg class="ico"><use href="#i-spark"/></svg></span>
+    <h1>码道</h1><span class="nav-sub">AI 编程助手</span>
+    <span class="branch-chip"><svg class="ico"><use href="#i-branch"/></svg>feat/frontend-workbench</span>
+    <span class="capsule" aria-hidden="true">
+      <svg class="ico sm" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+      <i></i>
+      <svg class="ico sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/></svg>
+    </span>
+  </div>
+</header>
+
+<main class="mp-page">
+  <section class="search-wrap">
+    <span class="search-ico"><svg class="ico sm" viewBox="0 0 24 24"><use href="#i-search"/></svg></span>
+    <span class="search-text">market.js 里怎么加载本地模板源</span>
+    <span class="search-clear"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-minus-s"/></svg></span>
+  </section>
+
+  <section class="repo-hero">
+    <div class="repo-hero-main">
+      <p class="eyebrow">已索引仓库</p>
+      <h2 class="serif">baodian-mobile</h2>
+      <div class="repo-stats">
+        <span><b class="tnum">1,284</b> 个文件</span>
+        <span><b class="tnum">42</b> 万行</span>
+        <span><b class="tnum">9</b> 个分支</span>
+      </div>
+    </div>
+    <svg class="repo-hero-mark" viewBox="0 0 72 72" role="img" aria-label="仓库索引示意图">
+      <rect x="3" y="3" width="66" height="66" rx="19" fill="#0B1220"/>
+      <path d="M14 20h13l5 5h26v27a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="#1B2740" stroke="#4F46E5" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M14 30h44" stroke="#0EA5E9" stroke-width="1.6"/>
+      <circle cx="24" cy="41" r="2.6" fill="#7EE787"/>
+      <circle cx="34" cy="41" r="2.6" fill="#0EA5E9"/>
+      <circle cx="44" cy="41" r="2.6" fill="#CE9178"/>
+      <path d="M20 49h28" stroke="#4B5B78" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  </section>
+
+  <section class="branch-row">
+    <span class="branch-now"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-branch"/></svg>feat/frontend-workbench</span>
+    <span class="chip ok"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-check-c"/></svg>索引已同步</span>
+    <span class="chip ghost">main</span>
+    <span class="chip ghost">feat/market-plugin</span>
+  </section>
+
+  <section class="card card-pad">
+    <div class="card-head">
+      <h2>命中 3 处</h2>
+      <span class="chip accent"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-search"/></svg>语义 + 全文</span>
+    </div>
+    <hr class="dash">
+
+    <div class="ref-row">
+      <span class="file-ico js"><svg class="ico"><use href="#f-js"/></svg></span>
+      <span class="ref-txt">
+        <span class="ref-name">market.js</span>
+        <span class="ref-dir">lib/gallery/market.js</span>
+      </span>
+      <span class="ref-meta"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-check-c"/></svg>第 41 行</span>
+    </div>
+
+    <div class="code code-inline">
+      <div class="code-bar">
+        <svg class="ico" viewBox="0 0 24 24"><use href="#f-js"/></svg>
+        <span class="code-lang">JavaScript</span>
+        <span class="code-file">lib/gallery/market.js</span>
+        <span class="code-copy"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-copy"/></svg>复制</span>
+      </div>
+      <div class="code-body">
+        <div class="code-row"><span class="ln">38</span><span class="tx"><span class="tok-kw">export async function</span> <span class="tok-fn">stage</span>(dir) {
+</span></div>
+        <div class="code-row"><span class="ln">39</span><span class="tx">  <span class="tok-kw">const</span> names = <span class="tok-kw">await</span> <span class="tok-fn">readdir</span>(dir)
+</span></div>
+        <div class="code-row"><span class="ln">40</span><span class="tx">  <span class="tok-com">// 目录为空时 readdir 会抛 ENOENT</span>
+</span></div>
+        <div class="code-row"><span class="ln">41</span><span class="tx">  current = names.<span class="tok-fn">map</span>((name) =&gt; ({
+</span></div>
+        <div class="code-row"><span class="ln">42</span><span class="tx">    name,
+</span></div>
+        <div class="code-row"><span class="ln">43</span><span class="tx">    source: <span class="tok-kw">null</span>,
+</span></div>
+        <div class="code-row"><span class="ln">44</span><span class="tx">  }))
+</span></div>
+      </div>
+    </div>
+
+    <div class="ref-row">
+      <span class="file-ico ts"><svg class="ico"><use href="#f-ts"/></svg></span>
+      <span class="ref-txt">
+        <span class="ref-name">market.ts</span>
+        <span class="ref-dir">lib/gallery/market.ts</span>
+      </span>
+      <span class="ref-meta"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-check-c"/></svg>第 27 行</span>
+    </div>
+    <p class="ref-note">同名的 TypeScript 版本已重写：<b>stage()</b> 用 <code>fs.promises.readdir(dir, { withFileTypes: true })</code> 过滤出模板目录，并在返回前统一 <code>?? []</code>。</p>
+
+    <div class="ref-row">
+      <span class="file-ico md"><svg class="ico"><use href="#f-md"/></svg></span>
+      <span class="ref-txt">
+        <span class="ref-name">README.md</span>
+        <span class="ref-dir">docs/gallery/README.md</span>
+      </span>
+      <span class="ref-meta"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-check-c"/></svg>第 96 行</span>
+    </div>
+    <p class="ref-note">文档里写明：本地模板源放在 <b>gallery-local</b>，市场目录在 <b>gallery-seed</b>，两者目录结构一致。</p>
+  </section>
+
+  <section class="card card-pad answer">
+    <div class="card-head">
+      <h2>码道回答</h2>
+      <span class="chip primary"><svg class="ico xs" viewBox="0 0 24 24"><use href="#i-spark"/></svg>基于 3 个命中</span>
+    </div>
+    <hr class="dash">
+    <p class="ans-text">加载本地模板源分两步：先 <b>stage(dir)</b> 把目录条目读进内存，再由 <b>current()</b> 取出当前条目。</p>
+    <ul class="ans-steps">
+      <li>
+        <span class="step-no">1</span>
+        <span><b>stage()</b> 遍历目录，为每个模板生成 <code>{ name, source }</code> 记录，<code>source</code> 初值为 <code>null</code>。</span>
+      </li>
+      <li>
+        <span class="step-no">2</span>
+        <span><b>current()</b> 返回最近一次 stage 的记录；目录为空或 stage 从未执行时返回 <code>null</code>。</span>
+      </li>
+      <li>
+        <span class="step-no">3</span>
+        <span>调用方 <b>titleOf(entry)</b> 直接读 <code>entry.source</code>，于是抛出 <b>TypeError: Cannot read properties of null (reading 'source')</b>。</span>
+      </li>
+    </ul>
+    <p class="ans-text">TypeScript 版本已经修好，JS 版本还没跟上，建议按同样方式补齐判空。</p>
+    <div class="ans-files">
+      <span class="file-pill ts"><svg class="ico xs" viewBox="0 0 24 24"><use href="#f-ts"/></svg>market.ts</span>
+      <span class="file-pill js"><svg class="ico xs" viewBox="0 0 24 24"><use href="#f-js"/></svg>market.js</span>
+      <span class="file-pill py"><svg class="ico xs" viewBox="0 0 24 24"><use href="#f-py"/></svg>build_repo.py</span>
+      <span class="file-pill rs"><svg class="ico xs" viewBox="0 0 24 24"><use href="#f-rs"/></svg>indexer.rs</span>
+      <span class="file-pill md"><svg class="ico xs" viewBox="0 0 24 24"><use href="#f-md"/></svg>CHANGELOG.md</span>
+    </div>
+    <div class="ans-actions">
+      <span class="btn-primary"><svg class="ico sm" viewBox="0 0 24 24"><use href="#i-play"/></svg>打开 market.ts</span>
+      <span class="btn-ghost"><svg class="ico sm" viewBox="0 0 24 24"><use href="#i-code"/></svg>同步修复 JS 版</span>
+    </div>
+  </section>
+
+  <section class="card card-pad tree">
+    <div class="card-head">
+      <h2>目录结构</h2>
+      <span class="chip">lib/gallery</span>
+    </div>
+    <hr class="dash">
+    <ul class="tree-list">
+      <li class="tree-item"><span class="tree-ico"><svg class="ico sm" viewBox="0 0 24 24"><use href="#i-repo"/></svg></span><span class="tree-name">gallery/</span></li>
+      <li class="tree-item deep"><span class="file-ico sm js"><svg class="ico xs"><use href="#f-js"/></svg></span><span class="tree-name">market.js</span><span class="chip danger">3 处命中</span></li>
+      <li class="tree-item deep"><span class="file-ico sm ts"><svg class="ico xs"><use href="#f-ts"/></svg></span><span class="tree-name">market.ts</span><span class="chip ok">已修复</span></li>
+      <li class="tree-item deep"><span class="file-ico sm py"><svg class="ico xs"><use href="#f-py"/></svg></span><span class="tree-name">build_repo.py</span></li>
+      <li class="tree-item deep"><span class="file-ico sm rs"><svg class="ico xs"><use href="#f-rs"/></svg></span><span class="tree-name">indexer.rs</span></li>
+      <li class="tree-item deep"><span class="file-ico sm md"><svg class="ico xs"><use href="#f-md"/></svg></span><span class="tree-name">README.md</span></li>
+    </ul>
+  </section>
+</main>
+
+<nav class="mp-tabbar" aria-label="主导航">
+  <a class="" href="chat.html"><svg class="ico"><use href="#i-chat"/></svg><span>对话</span></a>
+  <a class="on" href="repo.html" aria-current="page"><svg class="ico"><use href="#i-repo"/></svg><span>仓库</span></a>
+  <a class="" href="review.html"><svg class="ico"><use href="#i-diff"/></svg><span>审查</span><b class="tab-badge">3</b></a>
+</nav>
+
+<style>
+.nav-sub { font-size: var(--text-xs); color: var(--color-faint); letter-spacing: .06em; padding-top: 2px; }
+.search-wrap { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 12px; border-radius: var(--radius-full); background: var(--color-surface); border: 1px solid var(--color-line); box-shadow: var(--shadow-sm); }
+.search-ico { width: 24px; height: 24px; flex: 0 0 auto; border-radius: 7px; display: grid; place-items: center; background: var(--color-paper); color: var(--color-muted); }
+.search-text { flex: 1; min-width: 0; font-size: var(--text-md); color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-clear { width: 22px; height: 22px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--color-paper-2); color: var(--color-muted); }
+
+.repo-hero { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 14px; border-radius: var(--radius-lg); background: var(--color-code); color: #FFFFFF; box-shadow: var(--shadow-code); overflow: hidden; }
+.repo-hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(158, 190, 255, .10) 1px, transparent 1px), linear-gradient(90deg, rgba(158, 190, 255, .10) 1px, transparent 1px); background-size: 18px 18px; }
+.repo-hero-main { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.repo-hero .eyebrow { color: #7C8CA8; }
+.repo-hero h2 { font-size: var(--text-xl); font-weight: 700; margin-top: 2px; }
+.repo-stats { display: flex; gap: 12px; margin-top: 8px; font-size: var(--text-xs); color: #9AA8C0; }
+.repo-stats b { color: #FFFFFF; font-size: var(--text-sm); }
+.repo-hero-mark { position: relative; z-index: 1; width: 64px; height: 64px; flex: 0 0 auto; }
+
+.branch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px; }
+.branch-now { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: var(--radius-full); background: var(--color-primary-soft); color: var(--color-primary-deep); font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+.branch-row .chip { height: 26px; }
+
+.code-inline { margin-top: 10px; box-shadow: none; }
+.ref-note { margin: 6px 0 4px; padding-left: 44px; font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
+.ref-note b { color: var(--color-text); font-family: var(--font-mono); font-size: 12px; }
+.ref-note code { font-family: var(--font-mono); font-size: 11.5px; padding: 0 4px; border-radius: 3px; background: var(--color-paper); color: var(--color-text); }
+
+.answer { margin-top: 12px; }
+.ans-text { font-size: var(--text-md); line-height: 1.7; color: var(--color-text); }
+.ans-text b { color: var(--color-primary-deep); }
+.ans-steps { margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.ans-steps li { display: flex; gap: 9px; align-items: flex-start; font-size: var(--text-md); line-height: 1.6; }
+.ans-steps code { font-family: var(--font-mono); font-size: 11.5px; padding: 0 4px; border-radius: 3px; background: var(--color-code); color: #9CDCFE; }
+.step-no { width: 20px; height: 20px; flex: 0 0 auto; border-radius: 6px; display: grid; place-items: center; background: var(--color-primary-soft); color: var(--color-primary-deep); font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+.ans-files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--color-line); }
+.file-pill { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 8px; font-family: var(--font-mono); font-size: 11.5px; border: 1px solid var(--color-line); }
+.file-pill.ts { background: #E7EFFC; color: #22539F; border-color: #CBDDF8; }
+.file-pill.js { background: #FBF3DC; color: #8A6108; border-color: #F0E2BC; }
+.file-pill.py { background: #E4F2EA; color: #1F5A3E; border-color: #CBE6D8; }
+.file-pill.rs { background: #FBEAE1; color: #8E3F1F; border-color: #F1D4C6; }
+.file-pill.md { background: #ECEFF3; color: #4A5568; border-color: #DDE3EA; }
+.ans-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+.tree { margin-top: 12px; }
+.tree-list { display: flex; flex-direction: column; gap: 2px; }
+.tree-item { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 4px; border-radius: var(--radius-sm); font-size: var(--text-md); }
+.tree-item.deep { padding-left: 26px; }
+.tree-ico { width: 24px; height: 24px; flex: 0 0 auto; border-radius: 6px; display: grid; place-items: center; background: var(--color-paper); color: var(--color-muted); }
+.file-ico.sm { width: 22px; height: 22px; border-radius: 6px; }
+.file-ico.sm .ico { width: 16px; height: 16px; }
+.tree-name { font-family: var(--font-mono); font-size: 12.5px; }
+.tree-item .chip { margin-left: auto; height: 20px; }
+</style>
+</body>
+</html>

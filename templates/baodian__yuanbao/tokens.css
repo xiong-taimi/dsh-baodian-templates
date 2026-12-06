@@ -1,0 +1,67 @@
+:root {
+  /* ── 颜色：冷白底 + 靛蓝主色 ───────────────────────────── */
+  --color-bg: #F7F7F9;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #FBFBFD;
+  --color-text: #17181C;
+  --color-muted: #6B6E7B;
+  --color-faint: #9A9DA8;
+  --color-line: #E9E9F0;
+  --color-line-soft: #F1F1F6;
+  --color-primary: #4C5EF4;
+  --color-primary-deep: #3A4BE0;
+  --color-primary-soft: #EEF0FE;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #8A7CF0;
+  --color-accent-soft: #F1EFFE;
+  --color-ok: #12A15A;
+  --color-warn: #C8791A;
+  --color-danger: #D8453F;
+  --color-danger-soft: #FBECEB;
+
+  /* ── 字体：标题衬线，正文无衬线（只用系统字体栈）────────── */
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Times New Roman", serif;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ── 字号：7 档 ───────────────────────────────────────── */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-body: 16px;
+  --text-lg: 19px;
+  --text-xl: 24px;
+  --text-hero: 60px;
+
+  /* ── 间距：6 档 ───────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* ── 圆角：4 档 ───────────────────────────────────────── */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  /* ── 阴影 ─────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(23, 24, 28, .05);
+  --shadow: 0 6px 18px rgba(23, 24, 28, .06);
+  --shadow-lg: 0 16px 36px rgba(23, 24, 28, .10);
+  --shadow-primary: 0 6px 16px rgba(76, 94, 244, .26);
+
+  /* ── 手机安全区 ───────────────────────────────────────── */
+  --status-h: 44px;
+  --tab-h: 56px;
+  --home-bar: 34px;
+  --gutter: 20px;
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}

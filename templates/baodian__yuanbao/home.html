@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>对话首页 · 小元 · AI 助手</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .page { flex: 1 1 auto; overflow: auto; padding-bottom: var(--space-5); }
+
+  .topbar { display: flex; align-items: center; gap: var(--space-3); padding: 2px var(--gutter) var(--space-3); }
+  .who { flex: 1 1 auto; min-width: 0; }
+  .who-name { display: flex; align-items: center; gap: 6px; font-size: var(--text-xl); font-weight: 600; letter-spacing: .02em; }
+  .who-name .tag {
+    height: 18px; padding: 0 7px; border-radius: var(--radius-full);
+    background: var(--color-primary-soft); color: var(--color-primary-deep);
+    font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 600;
+    display: inline-flex; align-items: center;
+  }
+  .who-sub { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-size: var(--text-sm); color: var(--color-muted); }
+  .who-sub i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 3px rgba(18, 161, 90, .14); }
+  .topbar-acts { display: flex; gap: var(--space-2); }
+
+  .hero {
+    position: relative;
+    margin: 0 var(--gutter);
+    padding: var(--space-5) var(--space-5) var(--space-5) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(148deg, #FFFFFF 0%, #FBFBFF 52%, #F2F3FE 100%);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), #A79BF3 46%, transparent 88%);
+  }
+  .hero-kick { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--color-muted); letter-spacing: .04em; }
+  .hero-kick .ico { width: 13px; height: 13px; color: var(--color-primary); }
+  .hero h1 {
+    margin-top: var(--space-3);
+    font-family: var(--font-serif);
+    font-size: var(--text-hero);
+    line-height: .98;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--color-text);
+  }
+  .hero h1 em { font-style: normal; color: var(--color-primary); }
+  .hero p { margin-top: var(--space-3); font-size: var(--text-md); color: var(--color-muted); max-width: 15em; }
+  .hero-art { position: absolute; right: -14px; bottom: -10px; width: 132px; height: 132px; }
+  .hero-line { position: absolute; right: 18px; top: 16px; width: 58px; height: 20px; opacity: .5; }
+
+  .caps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); padding: 0 var(--gutter); }
+  .cap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-line-soft);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .cap:active { transform: scale(.97); box-shadow: var(--shadow); }
+  .cap-ic {
+    width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--color-primary-soft); color: var(--color-primary);
+  }
+  .cap-ic .ico { width: 21px; height: 21px; }
+  .cap:nth-child(2) .cap-ic { background: #EEF7F2; color: #1E8E63; }
+  .cap:nth-child(3) .cap-ic { background: #FDF1EA; color: #C46A2B; }
+  .cap:nth-child(4) .cap-ic { background: #F2EFFE; color: #6A5AE0; }
+  .cap b { font-size: var(--text-md); font-weight: 600; }
+  .cap span { font-size: var(--text-xs); color: var(--color-muted); line-height: 1.5; }
+
+  .recent { margin: 0 var(--gutter); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
+  .rrow { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); transition: background-color var(--dur) var(--ease); }
+  .rrow + .rrow { border-top: 1px solid var(--color-line-soft); }
+  .rrow:active { background: var(--color-surface-2); }
+  .rrow-ic { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--color-surface-2); color: var(--color-muted); }
+  .rrow-ic .ico { width: 17px; height: 17px; }
+  .rrow-main { flex: 1 1 auto; min-width: 0; }
+  .rrow-main b { display: block; font-size: var(--text-md); font-weight: 500; line-height: 1.4; }
+  .rrow-main span { display: block; margin-top: 2px; font-size: var(--text-xs); color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rrow-time { flex: 0 0 auto; font-size: var(--text-xs); color: var(--color-faint); padding-top: 2px; }
+  .rrow-new { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary); margin-top: 6px; }
+
+  .asks { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 var(--gutter); }
+  .ask {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 34px; padding: 0 var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--color-surface); border: 1px solid var(--color-line);
+    font-size: var(--text-sm); color: var(--color-text);
+    transition: transform var(--dur) var(--ease);
+  }
+  .ask:active { transform: scale(.96); }
+  .ask .ico { width: 14px; height: 14px; color: var(--color-primary); }
+  .ask.dim { background: var(--color-surface-2); color: var(--color-muted); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.2 6.6a2.4 2.4 0 0 1 2.4-2.4h10.8a2.4 2.4 0 0 1 2.4 2.4v6.6a2.4 2.4 0 0 1-2.4 2.4H10l-4.2 3.4v-3.4H6.6a2.4 2.4 0 0 1-2.4-2.4z"/><path d="M8.6 8.8h6.8M8.6 11.6h4.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.1 2"/></symbol>
+  <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M5.2 19.8c1.3-3.5 3.9-5.3 6.8-5.3s5.5 1.8 6.8 5.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4 4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.2" width="5.6" height="10.6" rx="2.8"/><path d="M5.8 11.6a6.2 6.2 0 0 0 12.4 0M12 17.8V21M9 21h6"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.6 8.4h3.4l1.5-2.6h6.9l1.5 2.6h3.7v10.4H3.6z"/><circle cx="12" cy="13.4" r="3.1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4.4 11.9 19.6 5.2 15.4 20.3l-4-6.1z"/><path d="m11.4 14.2 8.2-9"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.6l1.9 5.5 5.5 1.9-5.5 1.9L12 18.4l-1.9-5.5L4.6 11l5.5-1.9z"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.4 4.4a2.8 2.8 0 0 0-2.8 2.6 2.6 2.6 0 0 0-2 4.2 2.7 2.7 0 0 0 1.7 3.9 2.7 2.7 0 0 0 3.1 4.2z"/><path d="M14.6 4.4a2.8 2.8 0 0 1 2.8 2.6 2.6 2.6 0 0 1 2 4.2 2.7 2.7 0 0 1-1.7 3.9 2.7 2.7 0 0 1-3.1 4.2z"/><path d="M9.4 9.6h2.2M9.4 14h1.8M14.6 9.6h-2M14.4 15.2h1.2M11.6 12.4h1.2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.6 19.4l1-4.2L15.4 5.4a2.2 2.2 0 0 1 3.2 3.1L8.8 18.4l-4.2 1z"/><path d="m14.2 6.6 3.2 3.2"/><path d="M4.6 19.4 8.8 18.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.4 5.8 12 5.8 21.2 12 21.2 12 17.6 18.2 12 18.2 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.2 3.6h7.4l4.2 4.2v12.6H6.2z"/><path d="M13.4 3.6v4.4h4.4"/><path d="M9.2 12.4h5.6M9.2 15.8h4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v14.8H5z"/><path d="M8.6 9h6.8M8.6 12.4h6.8M8.6 15.8h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.6 18.4 6v5.2c0 4.1-2.7 7.3-6.4 8.8-3.7-1.5-6.4-4.7-6.4-8.8V6z"/><path d="M9.4 11.8 11.4 13.8l3.4-3.6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="status" aria-hidden="true">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+      <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+    </span>
+  </header>
+
+  <main class="page">
+    <div class="topbar">
+      <span class="avatar"><svg viewBox="0 0 64 64" role="img" aria-label="小元头像">
+        <circle cx="32" cy="32" r="32" fill="#EEF0FE"/>
+        <ellipse cx="32" cy="32" rx="25" ry="13" fill="none" stroke="#4C5EF4" stroke-opacity=".35" stroke-width="1.6" transform="rotate(-24 32 32)"/>
+        <ellipse cx="32" cy="32" rx="25" ry="13" fill="none" stroke="#8A7CF0" stroke-opacity=".3" stroke-width="1.6" transform="rotate(38 32 32)"/>
+        <circle cx="32" cy="30" r="14" fill="#FFFFFF" stroke="#4C5EF4" stroke-width="2"/>
+        <path d="M25 27.5a2 2 0 0 1 4 0M35 27.5a2 2 0 0 1 4 0" stroke="#17181C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M27.5 34.5q4.5 4 9 0" stroke="#4C5EF4" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <circle cx="53" cy="15" r="3" fill="#4C5EF4"/>
+        <circle cx="10" cy="46" r="2.2" fill="#8A7CF0"/>
+        <path d="M50 24l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#4C5EF4"/>
+      </svg></span>
+      <div class="who">
+        <div class="who-name serif">小元<span class="tag">v3.2</span></div>
+        <div class="who-sub"><i></i>在线 · 已记住 12 个话题</div>
+      </div>
+      <div class="topbar-acts">
+        <a class="iconbtn" href="history.html" aria-label="历史记录"><svg class="ico"><use href="#i-clock"/></svg></a>
+        <a class="iconbtn" href="chat.html" aria-label="新对话"><svg class="ico"><use href="#i-plus"/></svg></a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <svg class="hero-line" viewBox="0 0 58 20" fill="none" stroke="#4C5EF4" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".7">
+        <path d="M2 14C10 14 12 4 20 4s10 10 18 10 12-8 18-8"/>
+        <circle cx="2" cy="14" r="1.6" fill="#4C5EF4" stroke="none"/>
+        <circle cx="56" cy="6" r="1.6" fill="#8A7CF0" stroke="none"/>
+      </svg>
+      <p class="hero-kick"><svg class="ico"><use href="#i-spark"/></svg>今天 14:20 更新 · 支持图文与文档</p>
+      <h1>在的<em>。</em></h1>
+      <p>把问题交给我，我会先拆解再回答，关键数字都会标出处。</p>
+      <svg class="hero-art" viewBox="0 0 132 132" role="img" aria-label="小元的星轨头像">
+        <circle cx="66" cy="66" r="44" fill="none" stroke="#4C5EF4" stroke-opacity=".14" stroke-width="1.4"/>
+        <ellipse cx="66" cy="66" rx="58" ry="24" fill="none" stroke="#4C5EF4" stroke-opacity=".3" stroke-width="1.8" transform="rotate(-28 66 66)"/>
+        <ellipse cx="66" cy="66" rx="58" ry="24" fill="none" stroke="#8A7CF0" stroke-opacity=".26" stroke-width="1.8" transform="rotate(32 66 66)"/>
+        <circle cx="66" cy="66" r="27" fill="#FFFFFF" stroke="#4C5EF4" stroke-width="2.2"/>
+        <path d="M56 61.5a2.6 2.6 0 0 1 5.2 0M70.8 61.5a2.6 2.6 0 0 1 5.2 0" stroke="#17181C" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M59.5 71q6.5 5.6 13 0" stroke="#4C5EF4" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="66" cy="66" r="27" fill="#EEF0FE" opacity=".22"/>
+        <path d="M104 26l1.6 3.8 3.8 1.6-3.8 1.6-1.6 3.8-1.6-3.8-3.8-1.6 3.8-1.6z" fill="#4C5EF4"/>
+        <path d="M22 96l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#8A7CF0"/>
+        <circle cx="110" cy="78" r="3.4" fill="#4C5EF4" opacity=".7"/>
+        <circle cx="18" cy="40" r="2.4" fill="#8A7CF0" opacity=".6"/>
+      </svg>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h3 class="serif">能力入口</h3>
+        <a class="block-more" href="chat.html">全部能力<svg class="ico"><use href="#i-chat"/></svg></a>
+      </div>
+      <div class="caps">
+        <a class="cap" href="chat.html">
+          <span class="cap-ic"><svg class="ico"><use href="#i-brain"/></svg></span>
+          <b>深度思考</b>
+          <span>多步推理，过程可追溯</span>
+        </a>
+        <a class="cap" href="chat.html">
+          <span class="cap-ic"><svg class="ico"><use href="#i-pen"/></svg></span>
+          <b>写作助手</b>
+          <span>周报、文案、润色改写</span>
+        </a>
+        <a class="cap" href="chat.html">
+          <span class="cap-ic"><svg class="ico"><use href="#i-eye"/></svg></span>
+          <b>图片理解</b>
+          <span>截图、图表、照片识读</span>
+        </a>
+        <a class="cap" href="chat.html">
+          <span class="cap-ic"><svg class="ico"><use href="#i-doc"/></svg></span>
+          <b>文档问答</b>
+          <span>上传 PDF 直接提问</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h3 class="serif">最近对话</h3>
+        <a class="block-more" href="history.html">全部<svg class="ico"><use href="#i-clock"/></svg></a>
+      </div>
+      <div class="recent">
+        <a class="rrow" href="chat.html">
+          <span class="rrow-ic"><svg class="ico"><use href="#i-note"/></svg></span>
+          <span class="rrow-main"><b>帮我对比纯电和增程的用车成本</b><span>已给出三年总成本测算表 · 含补贴口径</span></span>
+          <span class="rrow-time num">14:26</span>
+        </a>
+        <a class="rrow" href="chat.html">
+          <span class="rrow-ic"><svg class="ico"><use href="#i-spark"/></svg></span>
+          <span class="rrow-main"><b>整理这份会议纪要</b><span>12 条待办拆成 3 个议题与负责人</span></span>
+          <span class="rrow-time num">11:08</span>
+          <i class="rrow-new"></i>
+        </a>
+        <a class="rrow" href="chat.html">
+          <span class="rrow-ic"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <span class="rrow-main"><b>把这份合同的风险点列出来</b><span>标出 4 处付款与违约条款</span></span>
+          <span class="rrow-time num">昨天 21:16</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h3 class="serif">试试这样问</h3>
+      </div>
+      <div class="asks">
+        <a class="ask" href="chat.html"><svg class="ico"><use href="#i-spark"/></svg>对比两台车的三年用车成本</a>
+        <a class="ask dim" href="chat.html">把会议纪要整理成待办清单</a>
+        <a class="ask dim" href="chat.html">找出合同里的付款风险条款</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="composer">
+    <div class="composer-row">
+      <a class="cbtn" href="chat.html" aria-label="语音输入"><svg class="ico"><use href="#i-mic"/></svg></a>
+      <a class="cbtn" href="chat.html" aria-label="拍照提问"><svg class="ico"><use href="#i-camera"/></svg></a>
+      <span class="field">问问小元，比如：这份合同能签吗</span>
+      <a class="cbtn" href="chat.html" aria-label="更多选项"><svg class="ico"><use href="#i-plus"/></svg></a>
+      <span class="cbtn send" aria-hidden="true"><svg class="ico"><use href="#i-send"/></svg></span>
+    </div>
+    <p class="composer-note">小元可能会答错，重要事项请再核对一次</p>
+  </div>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a class="tab is-on" href="home.html" aria-current="page"><span class="tab-ic"><svg class="ico"><use href="#i-chat"/></svg></span>对话</a>
+    <a class="tab" href="history.html"><span class="tab-ic"><svg class="ico"><use href="#i-clock"/></svg></span>历史</a>
+    <span class="tab"><span class="tab-ic"><svg class="ico"><use href="#i-me"/></svg></span>我的</span>
+  </nav>
+  <div class="homebar" aria-hidden="true"><i></i></div>
+</div>
+</body>
+</html>

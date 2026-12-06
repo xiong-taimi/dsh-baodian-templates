@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.build/
+templates/*/_shots/
+*.tgz
+.DS_Store
+*.log

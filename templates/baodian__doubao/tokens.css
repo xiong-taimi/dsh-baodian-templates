@@ -1,0 +1,74 @@
+/* 小豆 · 语音 AI 伙伴 —— 设计变量（活泼圆润 · 蓝紫光晕） */
+:root {
+  /* 颜色 */
+  --color-bg: #F2F5FF;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F7F9FF;
+  --color-paper: #EDF1FE;
+  --color-text: #1E2540;
+  --color-muted: #5A6589;
+  --color-muted-2: #656F92;
+  --color-line: #E4E9F8;
+  --color-primary: #3B82F6;
+  --color-primary-deep: #1D4ED8;
+  --color-primary-soft: #E8EFFF;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #A78BFA;
+  --color-accent-deep: #6D28D9;
+  --color-accent-soft: #F1EBFF;
+  --color-link: #1D4ED8;
+  --color-danger: #EF4444;
+  --color-danger-soft: #FFE9E9;
+  --color-ok: #22C55E;
+  --color-warn: #F59E0B;
+  --color-teal: #0EA5E9;
+  --color-amber: #F59E0B;
+  --color-mint: #10B981;
+  --color-rose: #FB7185;
+  --grad-main: linear-gradient(135deg, #60A5FA, #A78BFA);
+  --grad-deep: linear-gradient(135deg, #2563EB, #6D28D9);
+  --grad-soft: linear-gradient(135deg, #EFF4FF, #F7F1FF);
+  --grad-warm: linear-gradient(135deg, #FDE68A, #FCA5A5);
+
+  /* 字体：标题用衬线，正文用无衬线 */
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-head: 700;
+  --w-mid: 600;
+
+  /* 字号 7 档 */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-body: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-hero: 34px;
+
+  /* 间距 6 档 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --gutter: 16px;
+
+  /* 圆角 4 档 */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  /* 阴影 */
+  --shadow: 0 8px 24px rgba(59, 130, 246, .10);
+  --shadow-sm: 0 2px 8px rgba(59, 130, 246, .08);
+  --shadow-lg: 0 18px 44px rgba(99, 102, 241, .18);
+  --shadow-glow: 0 10px 28px rgba(124, 58, 237, .26);
+  --shadow-card: 0 4px 16px rgba(37, 99, 235, .08);
+
+  /* 手机尺寸 */
+  --status-h: 54px;
+  --tab-h: 84px;
+  --home-bar: 34px;
+}

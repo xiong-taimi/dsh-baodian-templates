@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>取餐 · 小蓝咖啡</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="pickup-page">
+<header class="mp-top">
+  <div class="mp-status"><span class="num">8:31</span><span class="mp-sys"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg></span></div>
+  <div class="mp-nav"><h1>订单</h1></div>
+</header>
+
+<main class="mp-page">
+  <div class="tabs" role="tablist" aria-label="订单状态">
+    <button class="tab-btn on" role="tab" aria-selected="true">进行中<b>1</b></button>
+    <button class="tab-btn" role="tab" aria-selected="false">已完成</button>
+  </div>
+
+  <div class="hint"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.4A6 6 0 0 1 6 13.9C6 9.9 12 3.5 12 3.5z"/><path d="M12 9.5v4.2M12 16.2v.6"/></svg><span><b>取餐台在门店右侧</b> · 出杯后屏幕会叫号，请留意</span></div>
+
+  <section class="ticket" aria-label="取餐信息">
+    <div class="ticket-top">
+      <p class="ticket-label">取餐号</p>
+      <span class="state"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.4A6 6 0 0 1 6 13.9C6 9.9 12 3.5 12 3.5z"/></svg>制作中</span>
+    </div>
+    <p class="pickup serif num">A086</p>
+    <p class="ticket-sub">到店自取 · 叫号后到取餐台领取</p>
+
+    <svg class="counter" viewBox="0 0 150 108" aria-hidden="true">
+<path d="M18 58h114v34H18z" fill="#FFFFFF" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M12 50h126v9H12z" fill="#002FA7" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M30 30h90v20H30z" fill="#F4F7FC" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/>
+<path d="M34 34h82v3H34z" fill="#E6EBF9"/>
+<path d="M44 55v34M106 55v34" stroke="#C9D6EE" stroke-width="1.6"/>
+<path d="M62 42h14v8H62z" fill="#F7B500" stroke="#16233F" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M66 46h6M69 43v6" stroke="#16233F" stroke-width="1.4" stroke-linecap="round"/>
+<g transform="translate(78 26)">
+<path d="M2 22h16l-1.4 12H3.4z" fill="#FFFFFF" stroke="#16233F" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M6 22v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#16233F" stroke-width="1.8"/>
+<path d="M18 24h3.4a3.4 3.4 0 0 1 0 6.8H17" fill="none" stroke="#16233F" stroke-width="1.8"/>
+<path d="M7 8c-1.2-1.8 1.2-2.6 0-4.4M11 7.4c-1.2-1.8 1.2-2.6 0-4.4" fill="none" stroke="#8FA7D6" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(24 30)">
+<path d="M1 20h14l-1.2 10H2.2z" fill="#FFFFFF" stroke="#16233F" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M4 20v-3.6a3.6 3.6 0 0 1 7.2 0V20" fill="none" stroke="#16233F" stroke-width="1.7"/>
+<path d="M2 24h12" stroke="#C9D6EE" stroke-width="1.2"/>
+</g>
+<path d="M132 50V34" stroke="#16233F" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M124 50h16" stroke="#16233F" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="132" cy="28" r="6" fill="#E60012" stroke="#16233F" stroke-width="1.8"/>
+<path d="M129.4 28l2 2 3.6-4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 92h138" stroke="#16233F" stroke-width="2" stroke-linecap="round"/>
+<path d="M118 92c0-5 3.4-5 3.4-9.4M124 92c0-3.4 2.6-3.4 2.6-6" fill="none" stroke="#5E8C6A" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
+
+    <div class="eta">
+      <svg class="ico lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      <p>预计 <b class="num">8:37</b> 可取<span>还要约 6 分钟 · 前面 2 单</span></p>
+    </div>
+
+    <ol class="steps" aria-label="制作进度">
+      <li class="done"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9"/></svg></i><b>已下单</b><span class="num">8:24</span></li>
+      <li class="done"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9"/></svg></i><b>已接单</b><span class="num">8:25</span></li>
+      <li class="now"><i></i><b>制作中</b><span>约 6 分钟</span></li>
+      <li><i></i><b>请取餐</b><span>叫号</span></li>
+    </ol>
+  </section>
+
+  <section class="card detail">
+    <header class="card-head"><h2>订单明细</h2><span class="shopname"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5l1.5-5h13l1.5 5"/><path d="M4 9.5c0 1.8 1.3 2.8 2.7 2.8S9.3 11.3 9.3 9.5c0 1.8 1.3 2.8 2.7 2.8s2.7-1 2.7-2.8c0 1.8 1.3 2.8 2.6 2.8S20 11.3 20 9.5"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-4.5h4V20"/></svg>近铁城市广场店</span></header>
+    <div class="row"><div><p>冰吸生椰拿铁</p><small>大杯 · 冰 · 少少甜 · 加厚椰乳</small></div><span class="x">×1</span><span class="num">¥21.9</span></div>
+    <div class="row"><div><p>丝绒拿铁</p><small>大杯 · 热 · 不加糖</small></div><span class="x">×1</span><span class="num">¥16.9</span></div>
+    <div class="row"><div><p>厚切可颂</p><small>原味 · 加热</small></div><span class="x">×1</span><span class="num">¥12</span></div>
+    <hr class="dash">
+    <div class="row sub"><p>满 30 减 5</p><span class="num minus">−¥5</span></div>
+    <div class="row sub"><p>第二杯半价</p><span class="num minus">−¥8.5</span></div>
+    <div class="row paid"><p>实付</p><span class="price"><small>¥</small>35.3</span></div>
+  </section>
+
+  <section class="card points">
+    <div class="pt-left">
+      <svg class="pt-ico" viewBox="0 0 40 40" aria-hidden="true">
+<circle cx="20" cy="20" r="16" fill="#FDF2D8" stroke="#16233F" stroke-width="2"/>
+<path d="M20 10l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#F7B500" stroke="#16233F" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>
+      <div>
+        <p class="pt-t">本单积分 +35</p>
+        <p class="pt-s">小蓝会员当前 1,280 分 · 满 1,500 兑 8 元券</p>
+      </div>
+    </div>
+    <span class="pt-btn">去积分</span>
+  </section>
+
+  <section class="card guide">
+    <header class="card-head"><h2>取餐指引</h2><span class="muted small">到店按这个走</span></header>
+    <ol class="guide-list">
+      <li>
+        <span class="g-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19h30v15H5z" fill="#FFFFFF" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/><path d="M2 15h36v4H2z" fill="#002FA7" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/><path d="M12 25h16v9H12z" fill="#E6EBF9" stroke="#16233F" stroke-width="1.6"/><path d="M15 29.5h10M15 32h6" stroke="#8FA7D6" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <div><b>进店找蓝色灯箱</b><small>近铁城市广场 B1 层，右手边第 2 家</small></div>
+      </li>
+      <li>
+        <span class="g-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 8h13l4 4v20H11z" fill="#FFFFFF" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/><path d="M24 8v4h4" fill="none" stroke="#16233F" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 18h9M15 22h9M15 26h6" stroke="#8FA7D6" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="27" r="6.5" fill="#F7B500" stroke="#16233F" stroke-width="1.8"/><path d="M24.2 27l2 2 3.8-4.2" fill="none" stroke="#16233F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>报取餐号 A086</b><small>取餐员核对屏幕上的号码即可</small></div>
+      </li>
+      <li>
+        <span class="g-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="7" fill="#FFFFFF" stroke="#16233F" stroke-width="2"/><path d="M20 14.5v4l2.6 1.6" fill="none" stroke="#16233F" stroke-width="1.8" stroke-linecap="round"/><path d="M8 34c1.6-4.6 6-7 12-7s10.4 2.4 12 7" fill="#E6EBF9" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <div><b>有问题找值班经理</b><small>高峰期取餐超过 5 分钟可直接找他</small></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card map-card">
+    <header class="card-head"><h2>门店位置</h2><span class="muted small">376m · 步行 5 分钟</span></header>
+    <svg class="map" viewBox="0 0 300 150" aria-hidden="true">
+<rect x="0" y="0" width="300" height="150" fill="#EDF1F8"/>
+<path d="M0 40h300M0 104h300M70 0v150M218 0v150" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M0 40h300M0 104h300M70 0v150M218 0v150" stroke="#C9D6EE" stroke-width="1.4" stroke-dasharray="6 6"/>
+<path d="M0 72h300" stroke="#F7B500" stroke-width="3" opacity=".8"/>
+<path d="M12 16h44v16H12z" fill="#DDE5F4" stroke="#B9C8E4" stroke-width="1.4"/>
+<path d="M88 16h52v16H88z" fill="#DDE5F4" stroke="#B9C8E4" stroke-width="1.4"/>
+<path d="M234 16h52v16h-52z" fill="#DDE5F4" stroke="#B9C8E4" stroke-width="1.4"/>
+<path d="M12 112h40v26H12z" fill="#DDE5F4" stroke="#B9C8E4" stroke-width="1.4"/>
+<path d="M88 112h52v26H88z" fill="#DDE5F4" stroke="#B9C8E4" stroke-width="1.4"/>
+<path d="M234 112h52v26h-52z" fill="#DDE5F4" stroke="#B9C8E4" stroke-width="1.4"/>
+<path d="M144 54h52v42h-52z" fill="#E6EBF9" stroke="#B9C8E4" stroke-width="1.6"/>
+<text x="170" y="78" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#5C6A8A">近铁城市广场</text>
+<g transform="translate(150 96)">
+<path d="M0 0c-6.6 0-12 5.3-12 11.8C-12 18.5 0 30 0 30s12-11.5 12-18.2C12 5.3 6.6 0 0 0z" fill="#E60012" stroke="#16233F" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="11.6" r="4.6" fill="#FFFFFF"/>
+<path d="M-2.2 11.6h4.4M0 9.4v4.4" stroke="#E60012" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+<g transform="translate(44 92)">
+<circle cx="0" cy="0" r="7" fill="#002FA7" stroke="#FFFFFF" stroke-width="2.4"/>
+<circle cx="0" cy="0" r="2.6" fill="#FFFFFF"/>
+</g>
+<path d="M50 92c22 0 48-2 92-2" fill="none" stroke="#002FA7" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>
+<text x="26" y="80" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#5C6A8A">你在这里</text>
+</svg>
+    <div class="map-foot">
+      <p><b class="serif">近铁城市广场店</b><small>近铁城市广场 B1 层 L-108 铺位</small></p>
+      <button class="btn-ghost line nav-btn"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>导航</button>
+    </div>
+  </section>
+
+  <section class="card again">
+    <header class="card-head"><h2>常点</h2><span class="muted small">近铁城市广场店热销</span></header>
+    <div class="again-row">
+      <div class="ag">
+        <span class="ag-pic"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#FFFFFF" stroke="#16233F" stroke-width="2"/><circle cx="28" cy="28" r="17" fill="#4A2E1C" stroke="#16233F" stroke-width="1.4"/><path d="M15 22a17 17 0 0 1 9-7" fill="none" stroke="#C08B58" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <b>标准美式</b>
+        <small class="num">¥9.9</small>
+      </div>
+      <div class="ag">
+        <span class="ag-pic"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#FFFFFF" stroke="#16233F" stroke-width="2"/><circle cx="28" cy="28" r="17" fill="#BCCBA4" stroke="#16233F" stroke-width="1.4"/><path d="M19 24c3.4-2.8 7-2.8 9 0s2.8 6.6-.8 8.4" fill="none" stroke="#8CA177" stroke-width="2.2" stroke-linecap="round"/><circle cx="35" cy="23" r="1.8" fill="#6E462C"/></svg></span>
+        <b>轻轻乌龙茶咖</b>
+        <small class="num">¥18.5</small>
+      </div>
+      <div class="ag">
+        <span class="ag-pic"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#FFFFFF" stroke="#16233F" stroke-width="2"/><path d="M13 33c0-11 6.7-18.5 15-18.5S43 22 43 33c0 3.6-2.8 6-6 5.1-6.6-1.6-8.6-5.1-11-5.1s-4.4 3.5-11 5.1c-3.2.9-6-1.5-6-5.1z" fill="#E7B169" stroke="#16233F" stroke-width="1.8" stroke-linejoin="round"/><path d="M21 19c-1.8 4.8-1.8 10.8 0 15M28 16.4c-1.8 5.6-1.8 12 0 17.2" fill="none" stroke="#16233F" stroke-width="1.2" opacity=".6"/></svg></span>
+        <b>厚切可颂</b>
+        <small class="num">¥12</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="card info">
+    <p><span>取餐号</span><span class="num">A086</span></p>
+    <p><span>订单编号</span><span class="num">XL-1206-0861</span></p>
+    <p><span>下单时间</span><span class="num">12月6日 8:24</span></p>
+    <p><span>取餐方式</span><span>到店自取</span></p>
+    <p><span>口味备注</span><span>不要香菜，多冰，拿铁做温一点</span></p>
+  </section>
+
+  <div class="after">
+    <a class="btn-ghost line" href="menu.html">再来一单</a>
+    <button class="btn-ghost">联系门店</button>
+  </div>
+</main>
+
+<nav class="mp-tabbar" aria-label="主导航">
+  <a href="menu.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h11v5.5A4.5 4.5 0 0 1 12.5 18h-2A4.5 4.5 0 0 1 6 13.5z"/><path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9.5 8V5.5M13.5 8V5.5"/></svg><span>点单</span></a>
+  <a class="on" href="pickup.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 20.5z"/><path d="M9 8.5h6M9 12.5h6M9 16h3"/></svg><span>订单</span></a>
+  <span class="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h17v11h-17z"/><path d="M3.5 8l2-3h13l2 3"/><path d="M8 12.5h3"/></svg><span>会员</span></span>
+  <span class="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.3-3.8 4.1-5.6 7.5-5.6s6.2 1.8 7.5 5.6"/></svg><span>我的</span></span>
+</nav>
+
+<style>
+.pickup-page .mp-page { padding-top: 8px; padding-bottom: 116px; }
+.tabs { margin-bottom: 10px; }
+
+.ticket { position: relative; padding: 18px 20px 16px; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow); overflow: hidden; }
+.ticket::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: radial-gradient(circle at 9px 0, var(--color-bg) 5px, transparent 5.6px) 0 0 / 18px 7px repeat-x; }
+.ticket-top { display: flex; align-items: center; gap: 8px; }
+.ticket-label { font-size: var(--text-md); color: var(--color-muted); }
+.state { display: inline-flex; align-items: center; gap: 3px; padding: 2px 9px 2px 7px; border-radius: var(--radius-full); background: var(--color-accent-soft); color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; }
+.pickup { margin-top: 4px; font-size: var(--text-hero); line-height: 1.1; font-weight: 700; letter-spacing: .04em; color: var(--color-primary); }
+.ticket-sub { margin-top: 2px; font-size: var(--text-md); color: var(--color-muted); }
+.counter { position: absolute; right: 8px; top: 12px; width: 132px; height: 95px; }
+.eta { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--color-paper); }
+.eta .ico { color: var(--color-primary); }
+.eta p { font-size: var(--text-md); line-height: 1.35; }
+.eta b { font-size: var(--text-xl); color: var(--color-primary); }
+.eta span { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+
+.detail { margin-top: 12px; }
+.shopname { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); color: var(--color-muted); }
+.row { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: var(--text-md); }
+.row > div, .row > p { flex: 1; min-width: 0; }
+.row > div small { display: block; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.3; }
+.row .x { color: var(--color-muted); }
+.row .num { min-width: 40px; text-align: right; }
+.row .minus { color: var(--color-accent); font-weight: 600; }
+.row.sub p { color: var(--color-muted); font-size: var(--text-sm); }
+.paid p { font-weight: 600; }
+.paid .price { font-size: var(--text-xl); }
+
+.points { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: linear-gradient(120deg, #FDF2D8 0%, #FFFFFF 62%); }
+.pt-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pt-ico { width: 38px; height: 38px; flex-shrink: 0; }
+.pt-t { font-family: var(--font-serif); font-size: var(--text-body); font-weight: 700; }
+.pt-s { font-size: var(--text-xs); color: var(--color-muted); line-height: 1.4; }
+.pt-btn { flex-shrink: 0; height: 30px; display: grid; place-items: center; padding: 0 12px; border-radius: var(--radius-full); background: var(--color-primary); color: var(--color-on-primary); font-size: var(--text-sm); font-weight: 600; }
+
+.info p { display: flex; gap: 16px; font-size: var(--text-md); line-height: 1.5; padding: 4px 0; }
+.info p > span:first-child { flex-shrink: 0; width: 60px; color: var(--color-muted); }
+.after { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+
+.guide-list { display: flex; flex-direction: column; gap: 2px; }
+.guide-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.guide-list li + li { border-top: 1px dashed var(--color-line); }
+.g-ico { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; }
+.g-ico svg { width: 40px; height: 40px; }
+.guide-list b { display: block; font-family: var(--font-serif); font-size: var(--text-body); font-weight: 700; }
+.guide-list small { display: block; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; }
+
+.map { width: 100%; height: 150px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-line); }
+.map-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.map-foot b { display: block; font-family: var(--font-serif); font-size: var(--text-body); font-weight: 700; }
+.map-foot small { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+.nav-btn { height: 36px; padding: 0 14px; flex-shrink: 0; }
+
+.again-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ag { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 10px; border-radius: var(--radius-md); background: var(--color-paper); text-align: center; }
+.ag-pic { width: 56px; height: 56px; margin-bottom: 4px; }
+.ag b { font-size: var(--text-md); font-weight: 600; }
+.ag small { color: var(--color-accent); font-weight: 700; font-size: var(--text-md); }
+</style>
+</body>
+</html>

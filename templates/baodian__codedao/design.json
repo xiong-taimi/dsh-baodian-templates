@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "type": "template",
+  "title": {
+    "zh": "码道 · AI 编程助手",
+    "en": "CodeDao · AI Coding Assistant"
+  },
+  "description": {
+    "zh": "开发者工具风的 AI 编程助手小程序：AI 对话排错、仓库问答检索、代码审查意见三屏",
+    "en": "A developer-tool style AI coding mini program: chat debugging, repo Q&A search and pull request review"
+  },
+  "kind": "miniprogram",
+  "screens": [
+    {
+      "file": "chat.html",
+      "title": {
+        "zh": "AI 对话",
+        "en": "AI Chat"
+      }
+    },
+    {
+      "file": "repo.html",
+      "title": {
+        "zh": "仓库问答",
+        "en": "Repo Q&A"
+      }
+    },
+    {
+      "file": "review.html",
+      "title": {
+        "zh": "代码审查",
+        "en": "Code Review"
+      }
+    }
+  ],
+  "style": "custom",
+  "lang": "zh",
+  "license": "CC0-1.0",
+  "author": {
+    "name": "爆点模板"
+  },
+  "ai": {
+    "generated": true,
+    "tool": "dsh-frontend-workbench@1.0.0"
+  }
+}
