@@ -5,6 +5,7 @@ on:
     paths:
       - 'templates/**'
       - 'build.cjs'
+      - 'ci-lib/**'
   workflow_dispatch:
 
 jobs:
@@ -12,26 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: repo
-
-      - uses: actions/checkout@v4
-        with:
-          repository: baodian/dsh-frontend-workbench
-          path: plugin
-          token: ${{ secrets.GALLERY_PLUGIN_TOKEN || secrets.GITHUB_TOKEN }}
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: 装插件依赖
-        run: |
-          cd plugin
-          if [ -f package.json ]; then npm ci --omit=dev || npm install --omit=dev; fi
-
       - name: 校验（安全规则 + 质量门槛）
-        working-directory: repo
         env:
-          PLUGIN_DIR: ${{ github.workspace }}/plugin
+          PLUGIN_DIR: ${{ github.workspace }}/ci-lib
         run: node build.cjs --check-only

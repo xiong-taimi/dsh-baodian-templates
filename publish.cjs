@@ -51,10 +51,16 @@ function make(dirName, displayName, files, desc) {
     publishConfig: { registry: REG, access: 'public' },
   }
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify(pkg, null, 2))
+  // npm pack 对 @scope/name 生成的是 scope-name-<ver>.tgz（去掉 @），名字要归一化后再匹配
+  const unscoped = displayName.replace(/^@/, '').replace(/\//g, '-')
+  const before = new Set(fs.readdirSync(DIST).filter((f) => f.endsWith('.tgz')))
   execSync('npm pack --pack-destination "' + DIST + '"', { cwd: dir, stdio: 'pipe' })
-  const made = fs.readdirSync(DIST).find((f) => f.endsWith('.tgz') && f.startsWith(displayName.replace('/', '-') + '-'))
+  const made = fs.readdirSync(DIST).find((f) => f.endsWith('.tgz') && !before.has(f) && f.startsWith(unscoped + '-'))
+    || fs.readdirSync(DIST).find((f) => f.endsWith('.tgz') && f.startsWith(unscoped + '-'))
+  if (!made) throw new Error('npm pack 没产出预期的 tgz（期望前缀 ' + unscoped + '-）')
   const out = path.join(DIST, dirName + '.tgz')
-  if (made) fs.renameSync(path.join(DIST, made), out)
+  if (fs.existsSync(out)) fs.rmSync(out)
+  fs.renameSync(path.join(DIST, made), out)
   return { out, dir, files }
 }
 

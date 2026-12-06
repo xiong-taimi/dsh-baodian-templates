@@ -7,6 +7,8 @@ on:
       - 'templates/**'
       - 'build.cjs'
       - 'publish.cjs'
+      - 'ci-lib/**'
+      - '.github/workflows/publish.yml'
   workflow_dispatch:
 
 concurrency:
@@ -22,65 +24,38 @@ jobs:
     steps:
       - name: 取模板仓库
         uses: actions/checkout@v4
-        with:
-          path: repo
-
-      - name: 取设计台插件（复用校验器与浏览器）
-        uses: actions/checkout@v4
-        with:
-          repository: baodian/dsh-frontend-workbench
-          path: plugin
-          token: ${{ secrets.GALLERY_PLUGIN_TOKEN || secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           registry-url: https://npm.pkg.github.com
 
-      - name: 装插件依赖
-        run: |
-          cd plugin
-          if [ -f package.json ]; then npm ci --omit=dev || npm install --omit=dev; fi
-
-      - name: 找 Chrome
-        id: chrome
-        run: |
-          for b in google-chrome google-chrome-stable chromium chromium-browser; do
-            if command -v $b >/dev/null 2>&1; then echo "bin=$(command -v $b)" >> $GITHUB_OUTPUT; exit 0; fi
-          done
-          echo "::warning::没找到 Chrome，本次不生成截图"
-          echo "bin=" >> $GITHUB_OUTPUT
-
-      - name: 写签名私钥
-        run: |
-          echo "${{ secrets.GALLERY_SIGN_KEY }}" > "$RUNNER_TEMP/gallery-key.pem"
-          chmod 600 "$RUNNER_TEMP/gallery-key.pem"
-
       - name: 构建（校验 + 截图 + 索引 + 签名）
-        working-directory: repo
         env:
-          PLUGIN_DIR: ${{ github.workspace }}/plugin
-          CHROME_BIN: ${{ steps.chrome.outputs.bin }}
+          PLUGIN_DIR: ${{ github.workspace }}/ci-lib
           DSH_GALLERY_SIGN_KEY: ${{ runner.temp }}/gallery-key.pem
           SERIAL: ${{ vars.GALLERY_SERIAL }}
           PACK_VER: ${{ vars.GALLERY_PACK_VER }}
-        run: node build.cjs
+        run: |
+          echo "${{ secrets.GALLERY_SIGN_KEY }}" > "$RUNNER_TEMP/gallery-key.pem"
+          chmod 600 "$RUNNER_TEMP/gallery-key.pem"
+          node build.cjs
 
       - name: 打包
-        working-directory: repo
         run: node publish.cjs pack
 
       - name: 发布到 GitHub Packages
-        working-directory: repo
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DSH_GALLERY_REGISTRY: https://npm.pkg.github.com
+          GALLERY_SCOPE: ${{ vars.GALLERY_SCOPE }}
+          PACK_VER: ${{ vars.GALLERY_PACK_VER }}
         run: node publish.cjs publish
 
       - name: 留档产物
         uses: actions/upload-artifact@v4
         with:
           name: gallery-dist
-          path: repo/dist/*.tgz
+          path: dist/*.tgz
           retention-days: 30
